@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMAK Gaming Gear - Hyperspeed Portal</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/auth-gateway.css?v=3">
+  <link rel="stylesheet" href="css/hyperspeed.css?v=2">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('gmak_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body class="hyperspeed-page-body">
+
+  <!-- ==================== 3D HYPERSPEED CANVAS BACKGROUND ==================== -->
+  <div id="hyperspeedCanvas" class="hyperspeed" aria-hidden="true"></div>
+
+  <!-- ==================== MINIMAL FLOATING HEADER ==================== -->
+  <header class="hyperspeed-header">
+    <a href="welcome.html" class="logo-link" title="GMAK Gaming Gear">
+      <img src="assets/images/logo.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-img logo-dark">
+      <img src="assets/images/logo-light.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-img logo-light">
+    </a>
+
+    <div class="hyperspeed-header-actions">
+      <!-- Công tắc gạt Tối / Sáng -->
+      <button class="theme-switch-btn" id="themeToggleBtn" type="button" role="switch" aria-checked="false" title="Chuyển chế độ Tối / Sáng" aria-label="Chuyển chế độ Tối / Sáng">
+        <span class="switch-icon-left">🌙</span>
+        <span class="switch-icon-right">☀️</span>
+        <span class="switch-thumb"></span>
+      </button>
+
+      <!-- Nút vào trang chủ trực tiếp -->
+      <button type="button" class="hyperspeed-skip-btn" onclick="enterStoreWithWarp('index.html')">
+        <span>Vào trang chủ</span>
+        <span>→</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CENTERED HERO (REACT BITS STYLE) ==================== -->
+  <main class="hyperspeed-hero-main">
+    <div class="hyperspeed-hero-content">
+      <!-- Badge -->
+      <div class="hyperspeed-hero-badge">
+        <span class="badge-dot"></span>
+        <span>GMAK GAMING GEAR &bull; OFFICIAL PORTAL</span>
+      </div>
+
+      <!-- Tiêu đề chính ở chính giữa màn hình -->
+      <h1 class="hyperspeed-hero-title">
+        Khám Phá Thế Giới <br>
+        <span class="gradient-text">Gaming Gear Đỉnh Cao</span>
+      </h1>
+
+      <!-- Lời giới thiệu súc tích ở giữa -->
+      <p class="hyperspeed-hero-desc">
+        Hệ sinh thái bàn phím cơ custom tuyển chọn, chuột PAW3395 4K siêu nhẹ và công cụ test phím 0ms độc quyền. Đăng nhập để nhận ưu đãi thành viên hoặc tham quan ngay không cần tài khoản.
+      </p>
+
+      <!-- 2 Nút Hành Động Ở Chính Giữa (Giống React Bits Demo) -->
+      <div class="hyperspeed-buttons-row">
+        <!-- Nút Đăng nhập / Đăng ký (Primary Pill trắng nổi bật) -->
+        <button type="button" class="btn-hyperspeed-primary" onclick="openAuthModal('login')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span>Đăng Nhập / Đăng Ký</span>
+        </button>
+
+        <!-- Nút Xem trang chủ không cần đăng nhập (Secondary Glass Pill) -->
+        <button type="button" class="btn-hyperspeed-secondary" onclick="enterStoreWithWarp('index.html')">
+          <span>Xem Trang Chủ (Không Cần Đăng Nhập) →</span>
+        </button>
+      </div>
+
+      <!-- Gợi ý tương tác Hyperspeed -->
+      <div class="hyperspeed-hint">
+        <span><strong class="hint-pulse">Nhấp &amp; giữ chuột</strong> bất kỳ đâu trên màn hình để bứt tốc Hyperspeed Warp (3x Speed)</span>
+      </div>
+
+      <!-- Tùy chọn ghi nhớ không hiện lại -->
+      <div class="hyperspeed-options-row">
+        <label class="hyperspeed-checkbox-label">
+          <input type="checkbox" id="chkDontShowWelcome">
+          <span>Ghi nhớ không hiện lại màn hình chờ này (vào thẳng trang chủ)</span>
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="hyperspeed-footer">
+    <p>© 2026 GMAK Gaming Gear. Powered by Hyperspeed 3D Three.js Engine • FPT Polytechnic Assignment.</p>
+  </footer>
+
+  <!-- ==================== WARP SPEED WAITING TRANSITION OVERLAY ("Hiệu ứng trang chờ") ==================== -->
+  <div class="warp-transition-overlay" id="warpOverlay" aria-live="polite">
+    <div class="warp-loader-content">
+      <div class="warp-speedometer">
+        <div class="warp-speedometer-ring"></div>
+        <div class="warp-speedometer-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+      </div>
+      <h2 class="warp-status-title">ĐANG KẾT NỐI VÀO GMAK STORE</h2>
+      <p class="warp-status-text">Khởi động gia tốc Hyperspeed Warp Drive 300%...</p>
+      <div class="warp-progress-track">
+        <div class="warp-progress-bar" id="warpBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/three.min.js"></script>
+  <script src="js/hyperspeed.js"></script>
+  <script src="js/auth-gateway.js"></script>
+
+  <script>
+    // Khởi tạo hiệu ứng Hyperspeed 3D với thông số chuẩn React Bits
+    document.addEventListener('DOMContentLoaded', function() {
+      const canvasContainer = document.getElementById('hyperspeedCanvas');
+      if (canvasContainer && typeof Hyperspeed === 'function') {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+
+        window.gmakHyperspeed = new Hyperspeed(canvasContainer, {
+          curve: 'winding',
+          curvature: 1,
+          speed: 1,
+          boost: 3,
+          fov: 90,
+          boostFov: 130,
+          lanes: 3,
+          roadWidth: 10,
+          medianWidth: 2,
+          density: 40,
+          trailLength: 1,
+          lightSize: 1,
+          poles: 20,
+          dust: 100,
+          glow: 0.6,
+          reflections: 0.5,
+          roadOpacity: 0.1,
+          steer: 0.35,
+          tailColors: ['#d856bf', '#6750a2', '#c247ac'],
+          headColors: ['#03b3c3', '#0e5ea5', '#324555'],
+          poleColors: ['#03b3c3'],
+          interactive: true,
+          theme: currentTheme
+        });
+      }
+
+      // Đổi theme Dark / Light đồng bộ Hyperspeed
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function() {
+          const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+          const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          localStorage.setItem('gmak_theme', nextTheme);
+          if (window.gmakHyperspeed) {
+            window.gmakHyperspeed.updateTheme(nextTheme);
+          }
+        });
+      }
+    });
+
+    // Hiệu ứng trang chờ chuyển cảnh (Warp Transition Effect)
+    function enterStoreWithWarp(targetUrl) {
+      targetUrl = targetUrl || 'index.html';
+      
+      // Đánh dấu đã qua màn hình chờ trong phiên này
+      sessionStorage.setItem('gmak_entered', 'true');
+
+      // Lưu tùy chọn không hiện lại nếu tích chọn
+      const chk = document.getElementById('chkDontShowWelcome');
+      if (chk && chk.checked) {
+        localStorage.setItem('gmak_skip_welcome', 'true');
+      }
+
+      // Kích hoạt camera warp acceleration 3x speed
+      if (window.gmakHyperspeed) {
+        window.gmakHyperspeed.setBoosting(true);
+      }
+
+      const overlay = document.getElementById('warpOverlay');
+      const bar = document.getElementById('warpBar');
+
+      if (overlay) {
+        overlay.classList.add('active');
+        if (bar) {
+          setTimeout(() => { bar.style.width = '100%'; }, 50);
+        }
+      }
+
+      // Điều hướng mượt mà sau 850ms hiệu ứng bay xuyên không gian
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 850);
+    }
+    window.enterStoreWithWarp = enterStoreWithWarp;
+  </script>
+</body>
+</html>

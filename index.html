@@ -4,29 +4,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GMAK Gaming Gear - Chuột & Bàn Phím Cơ Esport Đỉnh Cao</title>
-  <meta name="description" content="GMAK Store - Chuyên bàn phím cơ custom, chuột gaming siêu nhẹ PAW3395, gear esport chuyên nghiệp hàng đầu Việt Nam.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/auth-gateway.css?v=3">
+  <link rel="stylesheet" href="css/shapegrid.css?v=3">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('gmak_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+
+      // Khi người dùng mới vào trang web (phiên mới), lập tức hiển thị màn hình chờ Hyperspeed
+      const hasEntered = sessionStorage.getItem('gmak_entered');
+      const skipWelcome = localStorage.getItem('gmak_skip_welcome');
+      const urlParams = new URLSearchParams(window.location.search);
+      const forceSkip = urlParams.get('skip');
+
+      if (!hasEntered && !skipWelcome && !forceSkip) {
+        window.location.replace('welcome.html');
+      }
+    })();
+  </script>
 </head>
 <body>
+
+  <!-- ==================== REACT BITS SHAPEGRID CANVAS BACKGROUND ==================== -->
+  <div id="shapeGridBg" class="shape-grid-bg-container" aria-hidden="true"></div>
 
   <!-- ==================== SITE HEADER ==================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo-link">
-        <img src="assets/images/logo.svg" alt="GMAK Gaming Gear Logo">
-      </a>
+      <!-- KHỐI BÊN TRÁI: LOGO + 5 MỤC MENU -->
+      <div class="header-left">
+        <a href="index.html" class="logo-link">
+          <img src="assets/images/logo.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-dark">
+          <img src="assets/images/logo-light.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-light">
+        </a>
 
-      <!-- Desktop Navigation Menu -->
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="nav-link active">TRANG CHỦ</a>
-        <a href="products.html" class="nav-link">SẢN PHẨM</a>
-        <a href="products.html?cat=keyboard" class="nav-link">BÀN PHÍM CƠ</a>
-        <a href="products.html?cat=mouse" class="nav-link">CHUỘT GAMING</a>
-        <a href="contact.html" class="nav-link">LIÊN HỆ & SHOWROOM</a>
-      </nav>
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link active">TRANG CHỦ</a>
+          <a href="products.html" class="nav-link">SẢN PHẨM</a>
+          <a href="products.html?cat=keyboard" class="nav-link">BÀN PHÍM CƠ</a>
+          <a href="products.html?cat=mouse" class="nav-link">CHUỘT GAMING</a>
+          <a href="keyboard-tester.html" class="nav-link">KEYBOARD TESTER <span class="nav-badge-hot">LIVE</span></a>
+          <a href="contact.html" class="nav-link">LIÊN HỆ & SHOWROOM</a>
+        </nav>
+      </div>
 
-      <!-- Action Buttons -->
+      <!-- KHỐI Ở GIỮA: THANH TÌM KIẾM & ĐỀ XUẤT SẢN PHẨM -->
+      <div class="header-search">
+        <form class="header-search-form" id="headerSearchForm" action="products.html" method="GET">
+          <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+            <span class="header-search-icon">🔍</span>
+          </button>
+          <input 
+            type="text" 
+            name="search" 
+            id="headerSearchInput" 
+            class="header-search-input" 
+            placeholder="Tìm kiếm gear, switch, DPI..." 
+            autocomplete="off"
+          >
+          <button type="button" class="header-search-clear" id="headerSearchClear" aria-label="Xóa tìm kiếm" style="display: none;">
+            ✕
+          </button>
+        </form>
+
+        <!-- Dropdown đề xuất sản phẩm khi gõ tìm kiếm -->
+        <div class="header-search-suggestions" id="headerSearchSuggestions" style="display: none;"></div>
+      </div>
+
+      <!-- KHỐI BÊN PHẢI: NÚT TƯƠNG TÁC -->
       <div class="header-actions">
+        <!-- Công tắc gạt Tối / Sáng (Toggle Switch) -->
+        <button class="theme-switch-btn" id="themeToggleBtn" type="button" role="switch" aria-checked="false" title="Chuyển chế độ Tối / Sáng" aria-label="Chuyển chế độ Tối / Sáng">
+          <span class="switch-icon-left">🌙</span>
+          <span class="switch-icon-right">☀️</span>
+          <span class="switch-thumb"></span>
+        </button>
+
         <!-- Nút mở bảng so sánh -->
         <button class="action-btn" id="openCompareBtn" title="So sánh sản phẩm" onclick="openCompareModal()">
           ⚖️
@@ -38,6 +93,13 @@
           🛒
           <span class="action-badge cart-count-badge" id="cartCountBadge">0</span>
         </button>
+
+        <!-- Nút Tài khoản / Đăng nhập -->
+        <div class="user-account-wrapper" id="userAccountWrapper">
+          <button class="btn btn-outline btn-sm user-login-btn" id="headerLoginBtn" type="button">
+            <span>🔑</span> ĐĂNG NHẬP
+          </button>
+        </div>
 
         <!-- Nút Menu mobile -->
         <button class="action-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -52,22 +114,22 @@
     <div class="container">
       <div class="slider-container" id="mainBannerSlider">
         <div class="slider-wrapper">
-          <!-- Slide 1: Flash Sale -->
+          <!-- Slide 1: Flash Sale (Ảnh thật 100%) -->
           <div class="slide active">
             <a href="#flashSaleSection" class="slide-img-link">
-              <img src="assets/images/banner-1.svg" alt="GMAK Flash Sale Gaming Gear 50%">
+              <img src="assets/images/banner-1.jpg" alt="GMAK Flash Sale Gaming Gear 50%">
             </a>
           </div>
-          <!-- Slide 2: Rainy 75 -->
+          <!-- Slide 2: Rainy 75 (Ảnh thật 100%) -->
           <div class="slide">
             <a href="product-detail.html?id=gmak-p1" class="slide-img-link">
-              <img src="assets/images/banner-2.svg" alt="Ra mắt GMAK Rainy 75 Pro">
+              <img src="assets/images/banner-2.jpg" alt="Ra mắt Wobkey Rainy 75 Pro">
             </a>
           </div>
-          <!-- Slide 3: G4Pro Mouse -->
+          <!-- Slide 3: Logitech Superlight 2 (Ảnh thật 100%) -->
           <div class="slide">
             <a href="product-detail.html?id=gmak-p3" class="slide-img-link">
-              <img src="assets/images/banner-3.svg" alt="Chuột GMAK G4Pro Superlight 49g">
+              <img src="assets/images/banner-3.jpg" alt="Logitech G Pro X Superlight 2 Lightspeed 60g">
             </a>
           </div>
         </div>
@@ -124,7 +186,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">
-            <span class="title-accent">⭐</span> SẢN PHẨM MỚI RA MẮT
+            SẢN PHẨM MỚI RA MẮT
           </h2>
           <p class="section-subtitle">Đón đầu công nghệ switch thế hệ mới và mắt đọc chuẩn esport 2026</p>
         </div>
@@ -143,7 +205,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">
-            <span class="title-accent">🔥</span> TOP GEAR BÁN CHẠY NHẤT
+            TOP GEAR BÁN CHẠY NHẤT
           </h2>
           <p class="section-subtitle">Được hàng ngàn game thủ chuyên nghiệp và streamer tin dùng</p>
         </div>
@@ -162,7 +224,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">
-            <span class="title-accent">🎁</span> COMBO &amp; KHUYẾN MÃI KHỦNG
+            COMBO &amp; KHUYẾN MÃI ĐẶC BIỆT
           </h2>
           <p class="section-subtitle">Bộ đôi gear tặng quà giá trị - Tiết kiệm tối đa chi phí build góc máy</p>
         </div>
@@ -198,29 +260,84 @@
     </div>
   </section>
 
+  <!-- ==================== BANNER REALTIME KEYBOARD TESTER ==================== -->
+  <section class="section" style="padding: 20px 0 0;">
+    <div class="container">
+      <div class="tester-cta-card">
+        <div class="tester-cta-content">
+          <div class="tester-cta-badge">
+            <span class="badge-dot"></span>
+            <span>0ms REALTIME LATENCY &bull; TÍNH NĂNG MỚI</span>
+          </div>
+          <h2 class="tester-cta-title">
+            Kiểm Tra Bàn Phím Cơ Chuyên Nghiệp Với <span class="highlight">GMAK Tester</span>
+          </h2>
+          <p class="tester-cta-desc">
+            Trải nghiệm công cụ test phím chuẩn Esport: đo phản hồi tốc độ cao, hỗ trợ đa layout (Rainy 75, TKL, Fullsize), giả lập âm thanh switch Thock/Clicky và chẩn đoán kẹt switch tự động.
+          </p>
+          <div class="tester-cta-actions">
+            <a href="keyboard-tester.html" class="btn btn-primary" style="padding: 12px 28px; font-weight: 600;">
+              Mở công cụ test phím ngay →
+            </a>
+            <span class="tester-cta-note">
+              ✓ Không cần cài đặt &bull; Hoàn toàn miễn phí
+            </span>
+          </div>
+        </div>
+        <div class="tester-cta-icon-wrap" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== CAM KẾT DỊCH VỤ ==================== -->
   <section class="section" style="padding-top: 50px;">
     <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 24px; text-align: center;">
-          <div style="font-size: 2.2rem; margin-bottom: 10px;">🛡️</div>
-          <h4 style="font-family: var(--font-heading); color: var(--neon-cyan); margin-bottom: 6px;">BẢO HÀNH 24 THÁNG</h4>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Cam kết 1 đổi 1 trong 30 ngày đầu tiên nếu có lỗi kỹ thuật từ nhà sản xuất.</p>
+      <div class="commitments-grid">
+        <div class="commitment-card">
+          <div class="commitment-icon" style="color: var(--primary);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h4 class="commitment-title">BẢO HÀNH 24 THÁNG</h4>
+          <p class="commitment-desc">Cam kết 1 đổi 1 trong 30 ngày đầu tiên nếu phát sinh lỗi kỹ thuật từ nhà sản xuất.</p>
         </div>
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 24px; text-align: center;">
-          <div style="font-size: 2.2rem; margin-bottom: 10px;">🚀</div>
-          <h4 style="font-family: var(--font-heading); color: var(--neon-cyan); margin-bottom: 6px;">GIAO NHANH HỎA TỐC</h4>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Giao hàng trong 2 giờ tại nội thành Hà Nội &amp; TP.HCM. Miễn phí ship đơn từ 500k.</p>
+        <div class="commitment-card">
+          <div class="commitment-icon" style="color: var(--primary);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <h4 class="commitment-title">GIAO NHANH HỎA TỐC</h4>
+          <p class="commitment-desc">Giao hàng trong 2 giờ tại nội thành Hà Nội &amp; TP.HCM. Miễn phí ship cho đơn từ 500k.</p>
         </div>
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 24px; text-align: center;">
-          <div style="font-size: 2.2rem; margin-bottom: 10px;">⚡</div>
-          <h4 style="font-family: var(--font-heading); color: var(--neon-cyan); margin-bottom: 6px;">100% CHÍNH HÃNG</h4>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Phân phối linh kiện switch, mạch hotswap, mắt đọc PAW3395 chuẩn esport.</p>
+        <div class="commitment-card">
+          <div class="commitment-icon" style="color: var(--primary);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="16 12 12 8 8 12"></polyline>
+              <line x1="12" y1="16" x2="12" y2="8"></line>
+            </svg>
+          </div>
+          <h4 class="commitment-title">100% CHÍNH HÃNG</h4>
+          <p class="commitment-desc">Phân phối linh kiện switch, mạch hotswap, mắt đọc PAW3395 chuẩn esport nguyên seal.</p>
         </div>
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 24px; text-align: center;">
-          <div style="font-size: 2.2rem; margin-bottom: 10px;">🎧</div>
-          <h4 style="font-family: var(--font-heading); color: var(--neon-cyan); margin-bottom: 6px;">HỖ TRỢ BUILD CUSTOM</h4>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Tư vấn mod lube switch, cân wire stabilizer, thay lò xo theo yêu cầu game thủ.</p>
+        <div class="commitment-card">
+          <div class="commitment-icon" style="color: var(--primary);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+          </div>
+          <h4 class="commitment-title">HỖ TRỢ BUILD CUSTOM</h4>
+          <p class="commitment-desc">Tư vấn mod lube switch, cân wire stabilizer, thay lò xo chuyên sâu theo sở thích game thủ.</p>
         </div>
       </div>
     </div>
@@ -230,7 +347,7 @@
   <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
   <div class="cart-drawer" id="cartDrawer">
     <div class="cart-drawer-header">
-      <h3><span>🛒</span> GIỎ HÀNG GAMING</h3>
+      <h3>GIỎ HÀNG</h3>
       <button class="btn-close-drawer" id="closeCartDrawer" aria-label="Close cart">✕</button>
     </div>
     
@@ -296,7 +413,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <img src="assets/images/logo.svg" alt="GMAK" style="height: 40px; margin-bottom: 16px;">
+          <img src="assets/images/logo.svg?v=2" alt="GMAK" style="height: 40px; margin-bottom: 16px;">
           <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
             GMAK Gaming Gear - Thương hiệu bàn phím cơ custom &amp; chuột gaming không dây siêu nhẹ hàng đầu cho game thủ và streamer Việt Nam.
           </p>
@@ -311,6 +428,7 @@
             <li><a href="index.html">Giới thiệu GMAK</a></li>
             <li><a href="products.html">Hệ sinh thái sản phẩm</a></li>
             <li><a href="contact.html">Hệ thống showroom</a></li>
+            <li><a href="keyboard-tester.html">Công cụ Keyboard Tester</a></li>
             <li><a href="contact.html">Tuyển dụng tester</a></li>
           </ul>
         </div>
@@ -343,13 +461,79 @@
     </div>
   </footer>
 
+  <!-- ==================== SHAPEGRID INTERACTIVE CONTROLLER (REACT BITS) ==================== -->
+  <aside class="shapegrid-widget" id="shapeGridWidget" aria-label="ShapeGrid Controls">
+    <button class="shapegrid-widget-pill" id="shapeGridToggleBtn" type="button" title="Tùy chỉnh hiệu ứng ShapeGrid" aria-expanded="false">
+      <span class="shapegrid-widget-icon">⚡</span>
+      <span id="shapeGridCurrentLabel">ShapeGrid: Square</span>
+      <span style="font-size: 0.65rem; opacity: 0.6;">▲</span>
+    </button>
+
+    <div class="shapegrid-widget-panel" id="shapeGridPanel">
+      <div class="shapegrid-panel-header">
+        <div class="shapegrid-panel-title">
+          <span>❖</span>
+          <span>SHAPEGRID ENGINE</span>
+        </div>
+        <button class="shapegrid-panel-close" id="shapeGridCloseBtn" type="button" aria-label="Đóng panel">✕</button>
+      </div>
+
+      <div class="shapegrid-control-group">
+        <div class="shapegrid-control-label">Kiểu hình học (Shape)</div>
+        <div class="shapegrid-shape-buttons">
+          <button class="shape-btn active" data-shape="square">Square</button>
+          <button class="shape-btn" data-shape="hexagon">Hexagon</button>
+          <button class="shape-btn" data-shape="tile">Tile</button>
+          <button class="shape-btn" data-shape="triangle">Triangle</button>
+          <button class="shape-btn" data-shape="diamond">Diamond</button>
+          <button class="shape-btn" data-shape="circle">Circle</button>
+          <button class="shape-btn" data-shape="cross">Cross</button>
+          <button class="shape-btn" data-shape="dot">Dot</button>
+        </div>
+      </div>
+
+      <div class="shapegrid-control-group">
+        <div class="shapegrid-control-label">Hướng trôi (Direction)</div>
+        <div class="shapegrid-shape-buttons" style="grid-template-columns: repeat(3, 1fr);">
+          <button class="shape-btn active" data-dir="diagonal">Chéo</button>
+          <button class="shape-btn" data-dir="up">Lên</button>
+          <button class="shape-btn" data-dir="down">Xuống</button>
+          <button class="shape-btn" data-dir="left">Trái</button>
+          <button class="shape-btn" data-dir="right">Phải</button>
+          <button class="shape-btn" data-dir="none">Đứng yên</button>
+        </div>
+      </div>
+
+      <div class="shapegrid-control-group">
+        <div class="shapegrid-control-label">Tính năng bổ trợ</div>
+        <div class="shapegrid-actions-row">
+          <button class="shapegrid-action-btn" id="shapeGridRainbowBtn" type="button">
+            <span>🌈</span> Rainbow
+          </button>
+          <button class="shapegrid-action-btn" id="shapeGridSpeedBtn" type="button">
+            <span>⚡</span> Tốc độ: 1x
+          </button>
+          <button class="shapegrid-action-btn" id="shapeGridPauseBtn" type="button">
+            <span>⏸️</span> Tạm dừng
+          </button>
+        </div>
+      </div>
+      
+      <div style="font-size: 0.7rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 8px; text-align: center;">
+        💡 Click vào màn hình để kích hoạt sóng lan tỏa (Cascade)
+      </div>
+    </div>
+  </aside>
+
   <!-- Scripts: Tổ chức chuẩn Y2 (Đặt trong js/) -->
-  <script src="js/data.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/slider.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/form-validate.js"></script>
-  <script src="js/advanced.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/render.js?v=3"></script>
+  <script src="js/slider.js?v=3"></script>
+  <script src="js/cart.js?v=3"></script>
+  <script src="js/form-validate.js?v=3"></script>
+  <script src="js/advanced.js?v=3"></script>
+  <script src="js/auth-gateway.js?v=3"></script>
+  <script src="js/shapegrid.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

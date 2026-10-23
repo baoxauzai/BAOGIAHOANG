@@ -1,0 +1,299 @@
+/* ==========================================================================
+   REACT BITS - SHAPEGRID COMPONENT STYLES
+   Minimalist Esports & Tech Design for GMAK Store
+   ========================================================================== */
+
+/* Official ShapeGrid Component CSS */
+.shape-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.shape-grid-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+}
+
+/* ==========================================================================
+   HOMEPAGE BACKGROUND INTEGRATION
+   Ensures the effect gracefully flows in the background and NEVER
+   covers or blocks products, text, or interactive elements.
+   ========================================================================== */
+
+.shape-grid-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; /* Layer 0: strictly under the content */
+  pointer-events: none; /* Crucial: clicks and hovers pass directly to products & buttons */
+  overflow: hidden;
+}
+
+/* Content Stacking Hierarchy */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.hero-slider-section,
+.section,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Protect Product Cards: Solid background, elevated layer, full interactivity */
+.product-card {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-card) !important;
+  pointer-events: auto !important;
+}
+
+.card-img-wrap,
+.card-body,
+.card-cart-btn {
+  position: relative;
+  z-index: 3;
+}
+
+.card-badge {
+  z-index: 10 !important;
+}
+
+.card-actions {
+  z-index: 10 !important;
+}
+
+/* Overlay & Modals higher priority */
+.compare-bar,
+.modal-overlay,
+.cart-drawer,
+.cart-drawer-overlay,
+.toast-container {
+  z-index: 2000;
+}
+
+/* ==========================================================================
+   INTERACTIVE FLOATING CONTROLLER WIDGET
+   Allows instant live switching of shapes, speed, and rainbow modes
+   ========================================================================== */
+
+.shapegrid-widget {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 990;
+  font-family: var(--font-heading);
+}
+
+.shapegrid-widget-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(14, 19, 29, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  transition: all var(--transition-fast);
+}
+
+[data-theme="light"] .shapegrid-widget-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0f172a;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.shapegrid-widget-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0, 210, 255, 0.3);
+  border-color: var(--primary);
+}
+
+.shapegrid-widget-icon {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.shapegrid-widget-panel {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  width: 300px;
+  background: rgba(14, 19, 29, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.shapegrid-widget.open .shapegrid-widget-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+[data-theme="light"] .shapegrid-widget-panel {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.shapegrid-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.shapegrid-panel-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shapegrid-panel-close {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.shapegrid-panel-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.shapegrid-control-group {
+  margin-bottom: 12px;
+}
+
+.shapegrid-control-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.shapegrid-shape-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.shape-btn {
+  padding: 6px 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+}
+
+[data-theme="light"] .shape-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.shape-btn:hover {
+  background: rgba(0, 210, 255, 0.1);
+  border-color: var(--primary-border);
+  color: var(--text-primary);
+}
+
+.shape-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #050609;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 210, 255, 0.35);
+}
+
+.shapegrid-actions-row {
+  display: flex;
+  gap: 6px;
+}
+
+.shapegrid-action-btn {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.18s ease;
+}
+
+[data-theme="light"] .shapegrid-action-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.shapegrid-action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.shapegrid-action-btn.active {
+  background: var(--primary-dim);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .shapegrid-widget {
+    bottom: 16px;
+    left: 16px;
+  }
+  .shapegrid-widget-panel {
+    width: 270px;
+  }
+}

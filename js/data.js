@@ -1,280 +1,281 @@
 /**
  * GMAK GAMING GEAR - PRODUCT DATA REPOSITORY
- * Chứa mảng dữ liệu sản phẩm (Array of Objects)
+ * Chứa mảng dữ liệu sản phẩm chuẩn thật 100% (Array of Objects)
  * Đạt chuẩn Y1.2:
  * - 3 nhóm: Sản phẩm mới (moi), Sản phẩm hot (hot), Sản phẩm khuyến mãi (khuyenmai)
  * - Tối thiểu: Tên, Giá, Hình ảnh, Nút xem chi tiết / Thêm giỏ
- * - Mở rộng: Thông số switch, DPI, kết nối wired/wireless, đánh giá rating
+ * - Mở rộng: Thông số switch, DPI, sensor, kết nối wired/wireless, đánh giá rating
  */
 
 const GMAK_PRODUCTS = [
   // =================== NHÓM 1: SẢN PHẨM MỚI (moi) ===================
   {
     id: 'gmak-p1',
-    name: 'Bàn phím cơ GMAK Rainy 75 Pro (Anodized Aluminum)',
+    name: 'Bàn phím cơ Wobkey Rainy 75 Pro (Anodized Aluminum CNC)',
     category: 'keyboard',
     group: 'moi',
     price: 2450000,
     originalPrice: 2850000,
     discount: 14,
-    image: 'assets/images/p1-rainy75.svg',
+    image: 'assets/images/p1-rainy75.jpg',
     specs: {
-      switch: 'HMX Violet Linear',
-      layout: '75% (81 phím + Knob)',
-      connection: '3-Mode (Type-C / 2.4G / BT 5.0)',
-      led: 'RGB 16.8 triệu màu từng phím',
-      battery: '7000 mAh (dùng đến 2 tháng)',
+      switch: 'HMX Violet Linear (Factory Lubed)',
+      layout: '75% (81 phím + Khung nhôm CNC 6063)',
+      connection: '3-Mode (Type-C / Wireless 2.4G / Bluetooth 5.0)',
+      led: 'RGB 16.8 triệu màu mạch xuôi South-Facing',
+      battery: '7000 mAh (Dùng liên tục đến 2 tháng)',
       keycap: 'PBT Doubleshot Cherry Profile'
     },
-    shortSpec: 'HMX Violet • 3-Mode Wireless',
+    shortSpec: 'HMX Violet • Nhôm CNC 6063 • 3-Mode',
     rating: 4.9,
-    reviewsCount: 38,
-    description: 'Phiên bản Rainy 75 Pro khung nhôm CNC nguyên khối trứ danh. Âm thanh clacky đanh giòn, gasket mount 5 lớp tiêu âm cực đỉnh, núm xoay kim loại đa năng.'
+    reviewsCount: 68,
+    description: 'Siêu phẩm phím cơ nhôm quốc dân Wobkey Rainy 75 Pro với khung nhôm CNC 6063 hoàn thiện Anodized cực mịn. Cấu trúc Gasket mount 5 lớp tiêu âm Poron/IXPE/PET cho âm gõ clacky giòn tan, switch HMX Violet cao cấp được lube sẵn từ nhà máy.'
   },
   {
     id: 'gmak-p2',
-    name: 'Bàn phím cơ GMAK LP GM68 Low Profile Ultra-Slim',
+    name: 'Bàn phím cơ Keychron K3 Pro QMK/VIA Low Profile Ultra-Slim',
     category: 'keyboard',
     group: 'moi',
-    price: 1390000,
-    originalPrice: 1650000,
-    discount: 16,
-    image: 'assets/images/p2-lpgm68.svg',
+    price: 2190000,
+    originalPrice: 2490000,
+    discount: 12,
+    image: 'assets/images/p2-keychronk3.jpg',
     specs: {
-      switch: 'Gateron Low Profile Red/Blue',
-      layout: '68 phím siêu gọn nhẹ',
-      connection: 'Wireless 2.4GHz & Bluetooth',
-      led: 'White Backlight 15 chế độ',
-      battery: '3000 mAh',
-      keycap: 'PBT Ultra-Thin'
+      switch: 'Gateron Low Profile Mechanical Red/Blue',
+      layout: '75% siêu mỏng chỉ 17mm',
+      connection: 'Bluetooth 5.1 & Type-C có dây',
+      led: 'RGB Backlight 22 chế độ động',
+      battery: '1550 mAh Li-polymer',
+      firmware: 'Hỗ trợ QMK/VIA tùy biến toàn diện'
     },
-    shortSpec: 'Low Profile Red • Siêu mỏng 16mm',
-    rating: 4.7,
-    reviewsCount: 22,
-    description: 'Bàn phím cơ Low Profile siêu mỏng nhẹ chỉ 16mm, lý tưởng cho góc làm việc tối giản và game thủ di động thường xuyên mang theo laptop.'
+    shortSpec: 'Low Profile 17mm • QMK/VIA • Mac/Win',
+    rating: 4.8,
+    reviewsCount: 42,
+    description: 'Bàn phím cơ mỏng nhẹ hàng đầu thế giới từ Keychron. Thiết kế công thái học siêu mỏng Low Profile, tương thích hoàn hảo cả macOS và Windows, tuỳ biến gán phím linh hoạt bằng phần mềm VIA trực quan.'
   },
   {
     id: 'gmak-p3',
-    name: 'Chuột Gaming GMAK G4Pro Superlight 49g PAW3395',
+    name: 'Chuột Gaming Logitech G Pro X Superlight 2 Lightspeed (60g)',
     category: 'mouse',
     group: 'moi',
-    price: 1250000,
-    originalPrice: 1550000,
-    discount: 19,
-    image: 'assets/images/p3-g4pro.svg',
+    price: 3490000,
+    originalPrice: 3990000,
+    discount: 13,
+    image: 'assets/images/p3-superlight2.png',
     specs: {
-      sensor: 'PixArt PAW3395 Flagship',
-      dpi: '26,000 DPI (650 IPS, 50G)',
-      switch: 'Huano Blue Pink Dot 80M',
-      connection: 'Wireless 2.4GHz & Type-C',
-      weight: '49 gram siêu nhẹ không lỗ',
-      pollingRate: '4000Hz Support'
+      sensor: 'HERO 2 Flagship thế hệ mới',
+      dpi: '32,000 DPI (500+ IPS, 40G)',
+      switch: 'Lightforce Hybrid Quang học - Cơ học',
+      connection: 'Lightspeed Wireless & Type-C',
+      weight: '60 gram siêu nhẹ cân bằng hoàn hảo',
+      pollingRate: '4000Hz (Cập nhật firmware 8000Hz)'
     },
-    shortSpec: 'PAW3395 26K • 49g Superlight',
-    rating: 4.9,
-    reviewsCount: 54,
-    description: 'Chuột gaming thi đấu chuyên nghiệp trọng lượng siêu nhẹ 49g, mắt đọc PAW3395 26K DPI chuẩn xác từng milimet, feet chuột 100% PTFE lướt cực êm.'
+    shortSpec: 'HERO 2 32K DPI • Lightforce Switch • 60g',
+    rating: 5.0,
+    reviewsCount: 156,
+    description: 'Huyền thoại thi đấu Esport thế hệ 2 từ Logitech G. Cảm biến HERO 2 đột phá với khả năng tracking vượt trội, switch lai quang học Lightforce mang lại độ nảy chân thực không bao giờ bị double-click, feet chuột PTFE 100% lướt êm.'
   },
   {
     id: 'gmak-p8',
-    name: 'Bàn phím cơ GMAK Phantom 98 Tri-mode Gasket',
+    name: 'Bàn phím cơ Akko 5075B Plus Tri-Mode Gasket Mount RGB',
     category: 'keyboard',
     group: 'moi',
     price: 1890000,
-    originalPrice: 2190000,
-    discount: 14,
-    image: 'assets/images/p8-phantom98.svg',
+    originalPrice: 2290000,
+    discount: 17,
+    image: 'assets/images/p8-akko5075b.jpg',
     specs: {
-      switch: 'Outemu White Jade Tactile',
-      layout: '98 phím (Có Numpad kế thừa)',
-      connection: '3-Mode (Dây, 2.4G, Bluetooth)',
-      led: 'RGB South-facing rực rỡ',
-      battery: '4000 mAh',
-      keycap: 'MDA Profile PBT Dye-sub'
+      switch: 'Akko V3 Cream Yellow Pro Linear',
+      layout: '75% (82 phím + Núm xoay Knob kim loại)',
+      connection: '3-Mode (Type-C / 2.4GHz / Bluetooth 5.0)',
+      led: 'RGB từng phím + Dải LED viền Neon hai bên',
+      battery: '3000 mAh',
+      structure: 'Gasket Mount đệm silicon êm ái'
     },
-    shortSpec: 'Tactile Switch • Đầy đủ Numpad',
+    shortSpec: 'Akko Cream Yellow Pro • Núm xoay • LED Viền',
     rating: 4.8,
-    reviewsCount: 19,
-    description: 'Sự kết hợp hoàn hảo giữa kích thước gọn gàng và cụm phím số Numpad tiện lợi cho cả chơi game MOBA/MMO lẫn làm việc văn phòng.'
+    reviewsCount: 57,
+    description: 'Mẫu bàn phím best-seller của nhà Akko với cấu trúc Gasket Mount êm ái, núm xoay kim loại chỉnh âm lượng sang trọng, dải LED Neon hông sành điệu cùng switch Cream Yellow Pro danh tiếng.'
   },
 
   // =================== NHÓM 2: SẢN PHẨM BÁN CHẠY (hot) ===================
   {
     id: 'gmak-p4',
-    name: 'Bàn phím cơ GMAK Reaper 87 Esport Red Switch',
+    name: 'Bàn phím cơ DareU EK87 Pro Rainbow TKL 87 Phím',
     category: 'keyboard',
     group: 'hot',
-    price: 990000,
-    originalPrice: 1290000,
-    discount: 23,
-    image: 'assets/images/p4-reaper87.svg',
+    price: 750000,
+    originalPrice: 950000,
+    discount: 21,
+    image: 'assets/images/p4-dareuek87.png',
     specs: {
-      switch: 'GMAK Custom Optical Red (45g)',
-      layout: 'Tenkeyless (TKL 87 phím)',
-      connection: 'Có dây Type-C bọc dù 1.8m',
-      led: 'RGB Chroma 18 hiệu ứng',
-      pollingRate: '1000Hz / 1ms response',
-      keycap: 'ABS Double-shot xuyên LED'
+      switch: 'DareU D-Switch độc quyền (Bền 50M lần nhấn)',
+      layout: 'Tenkeyless (TKL 87 phím chuẩn ANSI)',
+      connection: 'Dây cáp bọc dù chống đứt 1.8m',
+      led: 'Hệ thống LED Rainbow đa hiệu ứng',
+      keycap: 'ABS Double-shot xuyên LED vĩnh viễn',
+      plate: 'Gia cố tấm kim loại chống cong vênh'
     },
-    shortSpec: 'Optical Red • 1ms Tốc độ cao',
+    shortSpec: 'DareU D-Switch • TKL 87 Phím • Giá quốc dân',
     rating: 4.8,
-    reviewsCount: 142,
-    description: 'Bàn phím cơ quốc dân dành cho phòng máy và tuyển thủ CS:GO, Valorant. Switch quang học phản hồi 1ms siêu tốc, độ bền 100 triệu lần nhấn.'
+    reviewsCount: 188,
+    description: 'Mẫu bàn phím cơ quốc dân dành cho học sinh, sinh viên và các phòng máy gaming. DareU EK87 Pro sở hữu switch cơ học độc quyền bền bỉ, keycap double-shot không mờ chữ và khung phím cứng cáp chịu lực cao.'
   },
   {
     id: 'gmak-p5',
-    name: 'Bàn phím cơ GMAK Thunderstrike X RGB Fullsize',
+    name: 'Bàn phím cơ FL-Esports CMK75 Tri-Mode TFT Screen Metal Plate',
     category: 'keyboard',
     group: 'hot',
-    price: 1550000,
-    originalPrice: 1950000,
-    discount: 20,
-    image: 'assets/images/p5-thunderstrike.svg',
+    price: 2150000,
+    originalPrice: 2650000,
+    discount: 19,
+    image: 'assets/images/p5-flesportscmk75.jpg',
     specs: {
-      switch: 'Cherry MX Blue/Brown/Red',
-      layout: 'Fullsize 104 phím tiêu chuẩn',
-      connection: 'Dây cáp bọc dù mạ vàng',
-      led: 'RGB Per-key + Viền Aura Light',
-      wristRest: 'Kê tay đệm da hít nam châm',
-      keycap: 'PBT Doubleshot'
+      switch: 'TTC Iron Linear / Kailh Box Marshmallow',
+      layout: '75% (Trang bị Màn hình TFT 1.14 inch & Núm xoay)',
+      connection: '3 Chế độ (Type-C, 2.4GHz không dây, BT 5.0)',
+      screen: 'Màn hình màu TFT hiển thị GIF động, pin, ngày giờ',
+      plate: 'Tạ lưng kim loại cao cấp, Gasket Mount',
+      keycap: 'FSA Profile PBT Double-shot cao cấp'
     },
-    shortSpec: 'Cherry MX • Kê tay nam châm',
-    rating: 4.7,
-    reviewsCount: 88,
-    description: 'Bàn phím Fullsize cao cấp trang bị kê tay da cao cấp từ tính, nút xoay âm lượng đa phương tiện, hoàn hảo cho góc máy gaming hầm hố.'
+    shortSpec: 'Màn hình màu TFT • Switch TTC Iron • Tạ kim loại',
+    rating: 4.9,
+    reviewsCount: 94,
+    description: 'Bàn phím cơ hot nhất phân khúc với màn hình màu TFT tùy chỉnh ảnh động GIF cá tính, núm xoay đa năng, kết nối không dây 3 chế độ cực nhạy và tạ kim loại đầm chắc sang trọng.'
   },
   {
     id: 'gmak-p6',
-    name: 'Chuột Gaming GMAK Mamba Ultra 8K Polling Rate',
+    name: 'Chuột Gaming Razer Viper V3 Pro Ultra-Lightweight 54g',
     category: 'mouse',
     group: 'hot',
-    price: 890000,
-    originalPrice: 1190000,
-    discount: 25,
-    image: 'assets/images/p6-mambaultra.svg',
+    price: 3990000,
+    originalPrice: 4490000,
+    discount: 11,
+    image: 'assets/images/p6-viperv3pro.png',
     specs: {
-      sensor: 'PMW3389 Pro Esport',
-      dpi: '16,000 DPI tuỳ chỉnh 6 mức',
-      switch: 'Omron 50M siêu nhạy',
-      connection: 'Dây cáp bện Paracord siêu mềm',
-      weight: '62g công thái học tay phải',
-      pollingRate: '8000Hz (0.125ms cực nhạy)'
+      sensor: 'Razer Focus Pro 35K Gen-2 Optical Sensor',
+      dpi: '35,000 DPI (750 IPS, 70G gia tốc)',
+      switch: 'Razer Optical Mouse Switches Gen-3 (90M clicks)',
+      connection: 'Razer HyperSpeed Wireless & Dongle 8000Hz',
+      weight: '54 gram siêu nhẹ tối ưu bởi tuyển thủ CS2/Valorant',
+      pollingRate: 'Thực 8000Hz HyperPolling không dây đi kèm'
     },
-    shortSpec: 'PMW3389 • 8000Hz Tần số quét',
-    rating: 4.8,
-    reviewsCount: 96,
-    description: 'Chuột thi đấu FPS đỉnh cao với tần số phản hồi 8000Hz nhanh gấp 8 lần chuột thông thường, loại bỏ hoàn toàn độ trễ điều khiển.'
+    shortSpec: 'Focus Pro 35K • True 8000Hz Wireless • 54g',
+    rating: 5.0,
+    reviewsCount: 112,
+    description: 'Vũ khí tối thượng của các nhà vô địch Valorant Champions và CS2 Major. Trang bị sẵn Razer HyperPolling Wireless Dongle 8000Hz, trọng lượng chỉ 54g chuẩn công thái học đối xứng cho khả năng vẩy chuột tốc độ đỉnh cao.'
   },
   {
     id: 'gmak-p9',
-    name: 'Chuột Gaming GMAK Viper Pro 4K Wireless',
+    name: 'Chuột Gaming Attack Shark X3 Tri-Mode Superlight 49g PAW3395',
     category: 'mouse',
     group: 'hot',
-    price: 1690000,
-    originalPrice: 2050000,
-    discount: 18,
-    image: 'assets/images/p9-viper4k.svg',
+    price: 690000,
+    originalPrice: 990000,
+    discount: 30,
+    image: 'assets/images/p9-attacksharkx3.jpg',
     specs: {
-      sensor: 'PixArt PAW3395 Nordic 52840',
-      dpi: '26,000 DPI thực tế',
-      switch: 'Optical Switches 90M chống double click',
-      connection: 'Dongle 4KHz đi kèm + Type-C',
-      weight: '53g',
-      battery: '80 giờ chơi liên tục'
+      sensor: 'PixArt PAW3395 Flagship Esport Sensor',
+      dpi: '26,000 DPI (650 IPS, 50G)',
+      switch: 'Kailh GM8.0 Black Mamba (Độ bền 80 triệu lần)',
+      connection: '3-Mode (Wireless 2.4G, Bluetooth 5.2, Type-C)',
+      weight: '49 gram siêu nhẹ không cần khoét lỗ vỏ',
+      battery: '300 mAh (Thời lượng dùng lên đến 70 giờ)'
     },
-    shortSpec: '4K Dongle • Optical Switch 90M',
-    rating: 4.9,
-    reviewsCount: 67,
-    description: 'Trang bị sẵn Dongle 4KHz không dây trong hộp, switch quang học chống hiện tượng double-click vĩnh viễn, thiết kế đối xứng thích hợp mọi kiểu cầm.'
+    shortSpec: 'PAW3395 26K • 49g Superlight • Tri-Mode',
+    rating: 4.8,
+    reviewsCount: 145,
+    description: 'Hiện tượng chuột gaming siêu nhẹ giá rẻ cấu hình khủng hot nhất cộng đồng mạng. Sử dụng mắt đọc cao cấp PixArt PAW3395 26K DPI, trọng lượng siêu nhẹ chỉ 49g, kết nối không dây 3 chế độ mượt mà ổn định.'
   },
 
   // =================== NHÓM 3: SẢN PHẨM KHUYẾN MÃI (khuyenmai) ===================
   {
     id: 'gmak-p7',
-    name: 'Bàn phím GMAK CyberKey 61 (Tặng Lót Chuột XXL)',
+    name: 'Bàn phím cơ Royal Kludge RK61 RGB Hot-swap Tri-Mode 60%',
     category: 'keyboard',
     group: 'khuyenmai',
-    price: 690000,
-    originalPrice: 1100000,
-    discount: 37,
-    image: 'assets/images/p7-cyberkey61.svg',
+    price: 680000,
+    originalPrice: 990000,
+    discount: 31,
+    image: 'assets/images/p7-rk61.png',
     specs: {
-      switch: 'GMAK Custom Yellow Linear',
-      layout: 'Mini 60% (61 phím)',
-      connection: 'Có dây Type-C tháo rời',
-      led: 'Rainbow Gaming 12 chế độ',
-      gift: 'Lót chuột Speed 900x400mm trị giá 200k',
-      keycap: 'ABS Xuyên LED'
+      switch: 'RK Custom Red/Brown Linear Tactile',
+      layout: 'Mini 60% (61 phím siêu gọn nhẹ)',
+      connection: '3-Mode (Bluetooth 5.0, 2.4G Wireless, Type-C)',
+      led: 'RGB 16.8 triệu màu 18 hiệu ứng đèn',
+      feature: 'Hỗ trợ Hot-swap 5-pin thay switch không cần hàn',
+      battery: '1450 mAh'
     },
-    shortSpec: 'Yellow Switch • Tặng Pad XXL 90x40',
-    rating: 4.6,
-    reviewsCount: 115,
-    description: 'Ưu đãi sốc mùa tựu trường: Mua bàn phím mini 60% phím linear gõ siêu êm, nhận ngay lót chuột gaming khổ lớn bo viền chống trượt trị giá 200.000đ.'
+    shortSpec: 'Hot-swap 5-pin • 3-Mode • Layout 60% Mini',
+    rating: 4.7,
+    reviewsCount: 168,
+    description: 'Bàn phím cơ mini 60% nhỏ gọn bán chạy nhất phân khúc phổ thông. Mạch xuôi Hot-swap cho phép dễ dàng mod và thay thế mọi loại switch 3-pin và 5-pin, kết nối linh hoạt tới 3 thiết bị cùng lúc.'
   },
   {
     id: 'gmak-p10',
-    name: 'Combo GMAK Cyber Starter (Bàn phím + Chuột RGB)',
-    category: 'keyboard',
+    name: 'Chuột Gaming DareU A950GM Tri-Mode PAW3395 Kèm Dock Sạc RGB',
+    category: 'mouse',
     group: 'khuyenmai',
-    price: 1090000,
-    originalPrice: 1890000,
-    discount: 42,
-    image: 'assets/images/p10-cyberstarter.svg',
+    price: 950000,
+    originalPrice: 1390000,
+    discount: 32,
+    image: 'assets/images/p10-dareua950gm.png',
     specs: {
-      bundle: '1 Phím cơ TKL + 1 Chuột 7200 DPI',
-      switch: 'Blue Switch Clicky vui tai',
-      connection: 'USB Dây dù đồng bộ',
-      led: 'Đồng bộ RGB Sync',
-      warranty: '24 tháng 1 đổi 1'
+      sensor: 'PixArt PAW3395 Pro Gaming Sensor',
+      dpi: '26,000 DPI (650 IPS, 50G)',
+      switch: 'KBS 2.0 DareU Optical Switch bền bỉ',
+      dock: 'Tặng kèm Dock sạc nhanh nam châm có LED RGB viền',
+      connection: '3-Mode (2.4G / Bluetooth / Type-C)',
+      weight: '60 gram nhẹ đầm tay'
     },
-    shortSpec: 'Combo 2 Món • Giảm sốc 42%',
-    rating: 4.8,
-    reviewsCount: 204,
-    description: 'Bộ đôi khởi động góc máy gaming chiến mọi tựa game LOL, FIFA, Valorant với mức giá tiết kiệm hơn 800k so với mua lẻ từng món.'
+    shortSpec: 'Dock Sạc Nam Châm • PAW3395 26K • Giảm 32%',
+    rating: 4.9,
+    reviewsCount: 220,
+    description: 'Combo siêu hời cho góc máy gaming: Chuột không dây DareU A950GM đi kèm trạm sạc Dock nam châm phát sáng RGB cực ngầu, cảm biến mắt đọc PAW3395 cao cấp hàng đầu cho độ nhạy tuyệt đối.'
   },
   {
     id: 'gmak-p11',
-    name: 'Chuột GMAK Neon Blade Honeycomb Wireless',
+    name: 'Chuột Gaming Pulsar X2V2 Wireless Medium / Mini 53g PAW3395',
     category: 'mouse',
     group: 'khuyenmai',
-    price: 590000,
-    originalPrice: 950000,
-    discount: 38,
-    image: 'assets/images/p11-neonblade.svg',
+    price: 1990000,
+    originalPrice: 2490000,
+    discount: 20,
+    image: 'assets/images/p11-pulsarx2v2.png',
     specs: {
-      sensor: 'PMW3325 Gaming Sensor',
-      dpi: '10,000 DPI (6 nấc tùy chỉnh)',
-      switch: 'Huano 20M clicks',
-      connection: 'Wireless 2.4G nano receiver',
-      weight: '58g thiết kế tổ ong thoáng khí',
-      led: 'RGB Matrix bên trong vỏ'
+      sensor: 'PixArt PAW3395 Sensor Flagship',
+      dpi: '26,000 DPI (650 IPS)',
+      switch: 'Pulsar Optical Switches chống double-click',
+      encoder: 'Pulsar Blue chống bụi siêu êm nảy',
+      weight: '53 gram kết cấu khung liền không đục lỗ',
+      pollingRate: 'Hỗ trợ 4KHz Polling Rate với Dongle 4K'
     },
-    shortSpec: 'Vỏ tổ ong 58g • RGB Matrix',
-    rating: 4.5,
-    reviewsCount: 78,
-    description: 'Thiết kế vỏ lỗ tổ ong thoáng khí chống mồ hôi tay khi try-hard trong thời gian dài. Hiệu ứng LED RGB ma trận tỏa sáng cực đẹp mắt.'
+    shortSpec: 'Pulsar Optical • Khung liền 53g • PAW3395',
+    rating: 4.9,
+    reviewsCount: 84,
+    description: 'Thương hiệu chuột cao cấp từ Hàn Quốc được đánh giá cao nhất bởi giới reviewer chuột. Form cầm đối xứng công thái học hoàn hảo, switch quang học bấm cực đanh không độ trễ, con lăn mượt mà êm ái.'
   },
   {
     id: 'gmak-p12',
-    name: 'Bàn phím cơ GMAK Apex 65 Gasket Aluminum',
+    name: 'Bàn phím cơ MonsGeek M1W V3 Wireless Full Aluminum CNC Gasket',
     category: 'keyboard',
     group: 'khuyenmai',
-    price: 1750000,
-    originalPrice: 2350000,
-    discount: 26,
-    image: 'assets/images/p12-apex65.svg',
+    price: 2190000,
+    originalPrice: 2790000,
+    discount: 21,
+    image: 'assets/images/p12-monsgeekm1w.png',
     specs: {
-      switch: 'KTT Strawberry Cream Linear',
-      layout: '65% (67 phím có điều hướng)',
-      connection: '3-Mode Wireless Hot-swap 5-pin',
-      led: 'RGB từng phím mạch xuôi',
-      battery: '4000 mAh',
-      plate: 'FR4 Flex-cut gõ cực nhún'
+      switch: 'Akko V3 Piano Pro / Cream Yellow Pro',
+      layout: '75% (82 phím + Núm xoay Knob kim loại)',
+      material: 'Khung nhôm Full CNC Anodized nguyên khối nặng 1.9kg',
+      connection: '3 Chế độ (Type-C, Wireless 2.4G, Bluetooth 5.0)',
+      led: 'RGB từng phím South-facing mạch xuôi',
+      battery: '6000 mAh dung lượng lớn'
     },
-    shortSpec: 'KTT Strawberry • Mạch xuôi Hot-swap',
+    shortSpec: 'Full Nhôm CNC 1.9kg • Mạch xuôi • Flash Sale',
     rating: 4.9,
-    reviewsCount: 43,
-    description: 'Flash sale giới hạn chỉ 30 chiếc: Bàn phím cơ gasket mount mạch xuôi không cấn keycap cherry, switch KTT bôi trơn sẵn tại xưởng êm ru.'
+    reviewsCount: 65,
+    description: 'Bàn phím cơ khung nhôm nguyên khối nặng gần 2kg của thương hiệu MonsGeek trực thuộc tập đoàn Akko. Cấu trúc Gasket mount êm ái với plate PC/FR4 gõ nhún nhảy, switch Piano Pro bôi trơn sẵn âm thanh thocky ấm áp.'
   }
 ];
 

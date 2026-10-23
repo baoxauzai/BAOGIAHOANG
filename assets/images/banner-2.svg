@@ -16,9 +16,12 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <clipPath id="bannerImgClip2">
+      <rect x="650" y="45" width="500" height="360" rx="20"/>
+    </clipPath>
   </defs>
   <rect width="1200" height="450" fill="url(#bgGrad2)"/>
-  <circle cx="850" cy="225" r="220" fill="#00f0ff" opacity="0.15" filter="url(#glow2)"/>
+  <circle cx="900" cy="225" r="220" fill="#00f0ff" opacity="0.15" filter="url(#glow2)"/>
   
   <!-- Cyber Hexagons -->
   <g stroke="#00f0ff" stroke-opacity="0.1" fill="none" stroke-width="2">
@@ -27,75 +30,32 @@
     <polygon points="800,240 850,270 850,330 800,360 750,330 750,270"/>
   </g>
   
-  <!-- Stylized Rainy 75 Keyboard Art -->
-  <g transform="translate(680, 110)">
-    <rect x="0" y="30" width="460" height="200" rx="16" fill="#131e2e" stroke="#00f0ff" stroke-width="3" filter="url(#glow2)"/>
-    <rect x="15" y="45" width="430" height="170" rx="10" fill="#0a101a"/>
-    <!-- Keys Grid -->
-    <g fill="#1f2d42" stroke="#00f0ff" stroke-width="0.5">
-      <!-- F row -->
-      <rect x="25" y="55" width="22" height="18" rx="3" fill="#00f0ff" opacity="0.9"/>
-      <rect x="52" y="55" width="22" height="18" rx="3"/>
-      <rect x="79" y="55" width="22" height="18" rx="3"/>
-      <rect x="106" y="55" width="22" height="18" rx="3"/>
-      <rect x="140" y="55" width="22" height="18" rx="3"/>
-      <rect x="167" y="55" width="22" height="18" rx="3"/>
-      <rect x="194" y="55" width="22" height="18" rx="3"/>
-      <rect x="221" y="55" width="22" height="18" rx="3"/>
-      <rect x="255" y="55" width="22" height="18" rx="3"/>
-      <rect x="282" y="55" width="22" height="18" rx="3"/>
-      <rect x="309" y="55" width="22" height="18" rx="3"/>
-      <rect x="336" y="55" width="22" height="18" rx="3"/>
-      <rect x="375" y="55" width="30" height="18" rx="3" fill="#ff0055"/>
-      <circle cx="423" cy="64" r="9" fill="#00f0ff" filter="url(#glow2)"/> <!-- Knob -->
-
-      <!-- Main typing block -->
-      <rect x="25" y="80" width="25" height="22" rx="3"/>
-      <rect x="55" y="80" width="22" height="22" rx="3"/>
-      <rect x="82" y="80" width="22" height="22" rx="3"/>
-      <rect x="109" y="80" width="22" height="22" rx="3"/>
-      <rect x="136" y="80" width="22" height="22" rx="3"/>
-      <rect x="163" y="80" width="22" height="22" rx="3"/>
-      <rect x="190" y="80" width="22" height="22" rx="3"/>
-      <rect x="217" y="80" width="22" height="22" rx="3"/>
-      <rect x="244" y="80" width="22" height="22" rx="3"/>
-      <rect x="271" y="80" width="22" height="22" rx="3"/>
-      <rect x="298" y="80" width="22" height="22" rx="3"/>
-      <rect x="325" y="80" width="22" height="22" rx="3"/>
-      <rect x="352" y="80" width="40" height="22" rx="3"/>
-      <rect x="402" y="80" width="30" height="22" rx="3"/>
-
-      <!-- Space bar row -->
-      <rect x="25" y="166" width="35" height="24" rx="3"/>
-      <rect x="65" y="166" width="30" height="24" rx="3"/>
-      <rect x="100" y="166" width="30" height="24" rx="3"/>
-      <rect x="135" y="166" width="160" height="24" rx="4" fill="#00f0ff" opacity="0.6"/>
-      <rect x="300" y="166" width="28" height="24" rx="3"/>
-      <rect x="333" y="166" width="25" height="24" rx="3"/>
-      <rect x="363" y="166" width="25" height="24" rx="3"/>
-      <rect x="393" y="166" width="25" height="24" rx="3"/>
-    </g>
-  </g>
+  <!-- Real Product Photo Card -->
+  <rect x="646" y="41" width="508" height="368" rx="24" fill="none" stroke="#00f0ff" stroke-width="2" filter="url(#glow2)"/>
+  <image href="p1-rainy75.jpg" x="650" y="45" width="500" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#bannerImgClip2)"/>
   
-  <g transform="translate(80, 110)">
-    <rect x="0" y="0" width="165" height="34" rx="17" fill="#00f0ff" opacity="0.2"/>
+  <g transform="translate(70, 95)">
+    <rect x="0" y="0" width="175" height="34" rx="17" fill="#00f0ff" opacity="0.2"/>
     <text x="15" y="23" font-family="'Orbitron', sans-serif" font-weight="700" font-size="14" fill="#00f0ff" letter-spacing="2">
-      ⭐ SẢN PHẨM MỚI
+      ⭐ SIÊU PHẨM MỚI
     </text>
-    <text x="0" y="85" font-family="'Orbitron', sans-serif" font-weight="900" font-size="50" fill="#ffffff">
-      GMAK RAINY 75 PRO
+    <text x="0" y="85" font-family="'Orbitron', sans-serif" font-weight="900" font-size="46" fill="#ffffff">
+      WOBKEY RAINY 75 PRO
     </text>
-    <text x="0" y="135" font-family="'Orbitron', sans-serif" font-weight="800" font-size="34" fill="url(#cyanBlue)">
-      NHÔM NGUYÊN KHỐI CNC
+    <text x="0" y="135" font-family="'Orbitron', sans-serif" font-weight="800" font-size="30" fill="url(#cyanBlue)">
+      NHÔM NGUYÊN KHỐI CNC 6063
     </text>
-    <text x="0" y="180" font-family="'Inter', sans-serif" font-weight="400" font-size="18" fill="#94a3b8">
-      Cấu trúc Gasket Mount cực êm, Switch HMX Violet, Pin 7000mAh 3-Mode
+    <text x="0" y="178" font-family="'Inter', sans-serif" font-weight="400" font-size="16" fill="#94a3b8">
+      Gasket Mount 5 lớp tiêu âm Poron/IXPE • HMX Violet Linear • Pin 7000mAh
+    </text>
+    <text x="0" y="208" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="20" fill="#00f0ff">
+      GIÁ CHÍNH HÃNG: 2.450.000₫ (Tiết kiệm 400.000₫)
     </text>
     
-    <g transform="translate(0, 220)">
+    <g transform="translate(0, 240)">
       <rect x="0" y="0" width="230" height="52" rx="8" fill="url(#cyanBlue)" filter="url(#glow2)"/>
       <text x="35" y="33" font-family="'Orbitron', sans-serif" font-weight="800" font-size="16" fill="#07121e" letter-spacing="1">
-        KHÁM PHÁ NGAY →
+        XEM CHI TIẾT →
       </text>
     </g>
   </g>

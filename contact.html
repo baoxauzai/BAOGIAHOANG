@@ -4,36 +4,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liên Hệ & Hệ Thống Showroom - GMAK Gaming Gear</title>
-  <meta name="description" content="Liên hệ GMAK Store - Hệ thống showroom trải nghiệm bàn phím cơ và chuột gaming tại Hà Nội và TP.HCM.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/auth-gateway.css?v=3">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('gmak_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body>
 
   <!-- ==================== SITE HEADER ==================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo-link">
-        <img src="assets/images/logo.svg" alt="GMAK Gaming Gear Logo">
-      </a>
+      <!-- KHỐI BÊN TRÁI: LOGO + 5 MỤC MENU -->
+      <div class="header-left">
+        <a href="index.html" class="logo-link">
+          <img src="assets/images/logo.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-dark">
+          <img src="assets/images/logo-light.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-light">
+        </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="nav-link">TRANG CHỦ</a>
-        <a href="products.html" class="nav-link">SẢN PHẨM</a>
-        <a href="products.html?cat=keyboard" class="nav-link">BÀN PHÍM CƠ</a>
-        <a href="products.html?cat=mouse" class="nav-link">CHUỘT GAMING</a>
-        <a href="contact.html" class="nav-link active">LIÊN HỆ & SHOWROOM</a>
-      </nav>
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link">TRANG CHỦ</a>
+          <a href="products.html" class="nav-link">SẢN PHẨM</a>
+          <a href="products.html?cat=keyboard" class="nav-link">BÀN PHÍM CƠ</a>
+          <a href="products.html?cat=mouse" class="nav-link">CHUỘT GAMING</a>
+          <a href="keyboard-tester.html" class="nav-link">KEYBOARD TESTER <span class="nav-badge-hot">LIVE</span></a>
+          <a href="contact.html" class="nav-link active">LIÊN HỆ & SHOWROOM</a>
+        </nav>
+      </div>
 
+      <!-- KHỐI Ở GIỮA: THANH TÌM KIẾM & ĐỀ XUẤT SẢN PHẨM -->
+      <div class="header-search">
+        <form class="header-search-form" id="headerSearchForm" action="products.html" method="GET">
+          <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+            <span class="header-search-icon">🔍</span>
+          </button>
+          <input 
+            type="text" 
+            name="search" 
+            id="headerSearchInput" 
+            class="header-search-input" 
+            placeholder="Tìm kiếm gear, switch, DPI..." 
+            autocomplete="off"
+          >
+          <button type="button" class="header-search-clear" id="headerSearchClear" aria-label="Xóa tìm kiếm" style="display: none;">
+            ✕
+          </button>
+        </form>
+
+        <!-- Dropdown đề xuất sản phẩm khi gõ tìm kiếm -->
+        <div class="header-search-suggestions" id="headerSearchSuggestions" style="display: none;"></div>
+      </div>
+
+      <!-- KHỐI BÊN PHẢI: NÚT TƯƠNG TÁC -->
       <div class="header-actions">
-        <button class="action-btn" title="So sánh sản phẩm" onclick="openCompareModal()">
+        <!-- Công tắc gạt Tối / Sáng (Toggle Switch) -->
+        <button class="theme-switch-btn" id="themeToggleBtn" type="button" role="switch" aria-checked="false" title="Chuyển chế độ Tối / Sáng" aria-label="Chuyển chế độ Tối / Sáng">
+          <span class="switch-icon-left">🌙</span>
+          <span class="switch-icon-right">☀️</span>
+          <span class="switch-thumb"></span>
+        </button>
+
+        <button class="action-btn" id="openCompareBtn" title="So sánh sản phẩm" onclick="openCompareModal()">
           ⚖️
           <span class="action-badge" id="compareCount">0</span>
         </button>
 
         <button class="action-btn" id="headerCartBtn" title="Xem giỏ hàng">
           🛒
-          <span class="action-badge cart-count-badge">0</span>
+          <span class="action-badge cart-count-badge" id="cartCountBadge">0</span>
         </button>
+
+        <!-- Nút Tài khoản / Đăng nhập -->
+        <div class="user-account-wrapper" id="userAccountWrapper">
+          <button class="btn btn-outline btn-sm user-login-btn" id="headerLoginBtn" type="button">
+            <span>🔑</span> ĐĂNG NHẬP
+          </button>
+        </div>
 
         <button class="action-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">
           ☰
@@ -43,11 +93,11 @@
   </header>
 
   <!-- ==================== BREADCRUMB ==================== -->
-  <div style="background: rgba(14, 19, 29, 0.6); border-bottom: 1px solid var(--border-subtle); padding: 14px 0;">
-    <div class="container" style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-tech);">
-      <a href="index.html" style="color: var(--neon-cyan);">TRANG CHỦ</a>
-      <span style="margin: 0 8px;">/</span>
-      <span style="color: var(--text-primary); font-weight: 700;">LIÊN HỆ & SHOWROOM</span>
+  <div class="breadcrumb-bar">
+    <div class="container breadcrumb-list">
+      <a href="index.html">TRANG CHỦ</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">LIÊN HỆ & SHOWROOM</span>
     </div>
   </div>
 
@@ -56,7 +106,7 @@
     <div class="contact-layout">
       <!-- CỘT TRÁI: FORM LIÊN HỆ CÓ VALIDATION (Y1.4) -->
       <section class="contact-card">
-        <h2 style="font-family: var(--font-heading); color: var(--neon-cyan); font-size: 1.4rem; margin-bottom: 8px;">
+        <h2 style="font-family: var(--font-heading); color: var(--primary); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">
           GỬI TIN NHẮN TƯ VẤN
         </h2>
         <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">
@@ -107,7 +157,7 @@
 
       <!-- CỘT PHẢI: HỆ THỐNG SHOWROOM & GEOLOCATION (Y1.6) -->
       <section class="showroom-box">
-        <h2 style="font-family: var(--font-heading); color: #fff; font-size: 1.4rem; margin-bottom: 8px;">
+        <h2 style="font-family: var(--font-heading); color: var(--text-primary); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">
           HỆ THỐNG SHOWROOM TRẢI NGHIỆM
         </h2>
         <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
@@ -130,7 +180,7 @@
             <p style="color: var(--text-muted); font-size: 0.82rem;">
               ⏰ Giờ mở cửa: 08:30 - 21:30 (Cả thứ 7 &amp; CN)
             </p>
-            <p style="color: var(--neon-cyan); font-weight: 700; font-size: 0.85rem; margin-top: 4px;">
+            <p style="color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-top: 4px;">
               📞 Hotline: 1900 6868 - Ext 1
             </p>
           </div>
@@ -143,13 +193,13 @@
             <p style="color: var(--text-muted); font-size: 0.82rem;">
               ⏰ Giờ mở cửa: 08:30 - 22:00 (Cả thứ 7 &amp; CN)
             </p>
-            <p style="color: var(--neon-cyan); font-weight: 700; font-size: 0.85rem; margin-top: 4px;">
+            <p style="color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-top: 4px;">
               📞 Hotline: 1900 8686 - Ext 2
             </p>
           </div>
 
-          <div class="showroom-item" style="border-left: 3px solid var(--neon-pink);">
-            <h4 style="color: var(--neon-pink);">TRUNG TÂM BẢO HÀNH TOÀN QUỐC</h4>
+          <div class="showroom-item" style="border-left: 3px solid var(--primary);">
+            <h4 style="color: var(--text-primary);">TRUNG TÂM BẢO HÀNH TOÀN QUỐC</h4>
             <p style="color: var(--text-secondary); font-size: 0.88rem;">
               Tiếp nhận sản phẩm bảo hành chính hãng và hỗ trợ kỹ thuật firmware 24/7 qua tổng đài hỗ trợ.
             </p>
@@ -163,7 +213,7 @@
   <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
   <div class="cart-drawer" id="cartDrawer">
     <div class="cart-drawer-header">
-      <h3><span>🛒</span> GIỎ HÀNG GAMING</h3>
+      <h3>GIỎ HÀNG</h3>
       <button class="btn-close-drawer" id="closeCartDrawer">✕</button>
     </div>
     <div class="cart-drawer-body" id="cartDrawerBody"></div>
@@ -216,6 +266,7 @@
   <script src="js/cart.js"></script>
   <script src="js/form-validate.js"></script>
   <script src="js/advanced.js"></script>
+  <script src="js/auth-gateway.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

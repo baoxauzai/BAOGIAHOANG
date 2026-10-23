@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMAK Realtime Keyboard Tester - Công Cụ Test Bàn Phím Cơ Chuẩn Esport 0 Delay</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/keyboard-tester.css?v=2">
+  <link rel="stylesheet" href="css/auth-gateway.css?v=3">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('gmak_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ==================== SITE HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- KHỐI BÊN TRÁI: LOGO + MENU -->
+      <div class="header-left">
+        <a href="index.html" class="logo-link">
+          <img src="assets/images/logo.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-dark">
+          <img src="assets/images/logo-light.svg?v=2" alt="GMAK Gaming Gear Logo" class="logo-light">
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link">TRANG CHỦ</a>
+          <a href="products.html" class="nav-link">SẢN PHẨM</a>
+          <a href="products.html?cat=keyboard" class="nav-link">BÀN PHÍM CƠ</a>
+          <a href="products.html?cat=mouse" class="nav-link">CHUỘT GAMING</a>
+          <a href="keyboard-tester.html" class="nav-link active">KEYBOARD TESTER <span class="nav-badge-hot">LIVE</span></a>
+          <a href="contact.html" class="nav-link">LIÊN HỆ & SHOWROOM</a>
+        </nav>
+      </div>
+
+      <!-- KHỐI Ở GIỮA: THANH TÌM KIẾM -->
+      <div class="header-search">
+        <form class="header-search-form" id="headerSearchForm" action="products.html" method="GET">
+          <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+            <span class="header-search-icon">🔍</span>
+          </button>
+          <input 
+            type="text" 
+            name="search" 
+            id="headerSearchInput" 
+            class="header-search-input" 
+            placeholder="Tìm kiếm gear, switch, DPI..." 
+            autocomplete="off"
+          >
+          <button type="button" class="header-search-clear" id="headerSearchClear" aria-label="Xóa tìm kiếm" style="display: none;">
+            ✕
+          </button>
+        </form>
+
+        <div class="header-search-suggestions" id="headerSearchSuggestions" style="display: none;"></div>
+      </div>
+
+      <!-- KHỐI BÊN PHẢI: NÚT TƯƠNG TÁC -->
+      <div class="header-actions">
+        <!-- Công tắc gạt Tối / Sáng -->
+        <button class="theme-switch-btn" id="themeToggleBtn" type="button" role="switch" aria-checked="false" title="Chuyển chế độ Tối / Sáng" aria-label="Chuyển chế độ Tối / Sáng">
+          <span class="switch-icon-left">🌙</span>
+          <span class="switch-icon-right">☀️</span>
+          <span class="switch-thumb"></span>
+        </button>
+
+        <!-- Nút mở bảng so sánh -->
+        <button class="action-btn" id="openCompareBtn" title="So sánh sản phẩm" onclick="openCompareModal()">
+          ⚖️
+          <span class="action-badge" id="compareCount">0</span>
+        </button>
+
+        <!-- Nút giỏ hàng -->
+        <button class="action-btn" id="headerCartBtn" title="Xem giỏ hàng">
+          🛒
+          <span class="action-badge cart-count-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <!-- Nút Tài khoản / Đăng nhập -->
+        <div class="user-account-wrapper" id="userAccountWrapper">
+          <button class="btn btn-outline btn-sm user-login-btn" id="headerLoginBtn" type="button">
+            <span>🔑</span> ĐĂNG NHẬP
+          </button>
+        </div>
+
+        <!-- Nút Menu mobile -->
+        <button class="action-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN TESTER WRAPPER ==================== -->
+  <main class="tester-page-wrapper">
+    <div class="tester-container">
+
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs" style="margin-bottom: 15px; font-size: 0.82rem; color: var(--text-muted);">
+        <a href="index.html" style="color: var(--text-muted); text-decoration: none;">Trang chủ</a>
+        <span style="margin: 0 6px;">/</span>
+        <span style="color: var(--neon-cyan); font-weight: 600;">Esport Keyboard Tester Realtime</span>
+      </nav>
+
+      <!-- Hero Header & Action Toolbar -->
+      <div class="tester-hero-header">
+        <div class="tester-title-group">
+          <h1>
+            GMAK KEYBOARD TESTER
+            <span class="tester-live-pill">
+              <span class="tester-live-dot"></span> 0ms Realtime Engine
+            </span>
+          </h1>
+          <p>
+            Kiểm tra bàn phím cơ phản hồi thời gian thực, mô phỏng âm thanh Switch cơ học, đo N-Key Rollover và phát hiện kẹt switch.
+          </p>
+        </div>
+
+        <!-- Toolbar Controls -->
+        <div class="tester-toolbar">
+          <!-- Layout Switcher -->
+          <div class="toolbar-group">
+            <span class="toolbar-label">Layout:</span>
+            <div class="layout-btn-group">
+              <button type="button" class="layout-btn active" data-layout="tkl">80% TKL</button>
+              <button type="button" class="layout-btn" data-layout="compact75">75% (Rainy 75)</button>
+              <button type="button" class="layout-btn" data-layout="fullsize">100% Full</button>
+              <button type="button" class="layout-btn" data-layout="compact60">60% Mini</button>
+            </div>
+          </div>
+
+          <!-- Switch Sound Profile Selector -->
+          <div class="toolbar-group">
+            <span class="toolbar-label">🔊 Switch:</span>
+            <select class="sound-select" id="testerSoundSelect">
+              <option value="thock">Rainy 75 Thock (Trầm ấm)</option>
+              <option value="clicky">Cherry MX Blue (Clicky đanh)</option>
+              <option value="linear">Gateron Red (Linear mượt)</option>
+              <option value="mute">Tắt âm thanh (Mute)</option>
+            </select>
+
+            <div class="volume-slider-wrap" title="Âm lượng">
+              <input type="range" class="volume-slider" id="testerVolumeSlider" min="0" max="1" step="0.05" value="0.7">
+            </div>
+          </div>
+
+          <!-- Prevent Browser Shortcuts Toggle -->
+          <div class="toolbar-group">
+            <label class="toggle-switch-wrapper" title="Chặn các phím tắt trình duyệt như F1, F5, Tab, Alt để không làm mới hoặc nhảy khỏi trang khi test">
+              <input type="checkbox" class="toggle-switch-input" id="toggleShortcuts" checked>
+              <span class="toggle-switch-track">
+                <span class="toggle-switch-thumb"></span>
+              </span>
+              <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);">Chặn F1-F12 / Tab</span>
+            </label>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-tester-action" id="btnFullscreenTester" title="Mở rộng toàn màn hình">
+              ⛶ Toàn màn hình
+            </button>
+            <button type="button" class="btn-tester-action" id="btnCopyTestReport" title="Sao chép báo cáo kết quả kiểm tra">
+              📋 Xuất kết quả
+            </button>
+            <button type="button" class="btn-tester-action btn-danger-action" id="btnResetTester" title="Xóa toàn bộ tiến độ test">
+              🔄 Làm mới
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TELEMETRY HUD ==================== -->
+      <section class="tester-hud-grid">
+        <!-- Card 1: Last Key Pressed -->
+        <div class="hud-card">
+          <div class="hud-card-header">
+            <span class="hud-card-title">🎯 PHÍM VỪA NHẤN (LAST KEY)</span>
+            <span class="hud-card-badge" id="lastKeyLatency">&lt; 0.1 ms</span>
+          </div>
+          <div class="last-key-box">
+            <div class="last-key-badge-huge" id="lastKeyBadge">⚡</div>
+            <div class="last-key-meta">
+              <div class="last-key-meta-row">
+                <span class="last-key-meta-label">Code:</span>
+                <span class="last-key-meta-val" id="lastKeyCode">Waiting...</span>
+              </div>
+              <div class="last-key-meta-row">
+                <span class="last-key-meta-label">Key:</span>
+                <span class="last-key-meta-val" id="lastKeyVal">--</span>
+              </div>
+              <div class="last-key-meta-row">
+                <span class="last-key-meta-label">KeyCode:</span>
+                <span class="last-key-meta-val" id="lastKeyNum">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Keystroke Live Stream (Tape) -->
+        <div class="hud-card">
+          <div class="hud-card-header">
+            <span class="hud-card-title">📡 DÒNG PHÍM THỜI GIAN THỰC (REALTIME STREAM)</span>
+            <span style="font-size: 0.7rem; color: var(--text-muted);">Cuộn tự động</span>
+          </div>
+          <div class="keystroke-stream-container" id="keystrokeStream">
+            <div style="color: var(--text-muted); font-size: 0.8rem; font-style: italic; padding: 15px;">
+              Hãy bấm bất kỳ phím nào trên bàn phím của bạn để bắt đầu test...
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Metrics Dashboard -->
+        <div class="hud-card hud-stats-card">
+          <div class="hud-card-header">
+            <span class="hud-card-title">⚡ THÔNG SỐ ESPORT</span>
+            <span class="hud-card-badge" style="background: rgba(0, 255, 136, 0.1); color: var(--neon-green);" id="testerProgressLabel">0 / 87 (0%)</span>
+          </div>
+          <div class="hud-metrics-row">
+            <div class="hud-metric-box">
+              <div class="hud-metric-val cyan" id="metricSimultaneous">0</div>
+              <div class="hud-metric-title">Phím đồng thời (NKRO)</div>
+            </div>
+            <div class="hud-metric-box">
+              <div class="hud-metric-val green" id="metricCPS">0</div>
+              <div class="hud-metric-title">Tốc độ CPS (phím/s)</div>
+            </div>
+            <div class="hud-metric-box">
+              <div class="hud-metric-val yellow" id="metricPeakCPS">0</div>
+              <div class="hud-metric-title">Kỷ lục Peak CPS</div>
+            </div>
+            <div class="hud-metric-box">
+              <div class="hud-metric-val pink" id="metricTotalHits">0</div>
+              <div class="hud-metric-title">Tổng số lần bấm</div>
+            </div>
+          </div>
+          <!-- Progress Bar -->
+          <div class="tester-progress-container">
+            <div class="tester-progress-bar-bg">
+              <div class="tester-progress-bar-fill" id="testerProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== KEYBOARD HARDWARE CHASSIS ==================== -->
+      <section class="keyboard-chassis-wrapper" id="keyboardChassisWrapper" tabindex="0">
+        <div class="keyboard-plate" id="keyboardPlate">
+          <!-- Keycaps rendered dynamically by js/keyboard-tester.js -->
+        </div>
+      </section>
+
+      <!-- ==================== EXTRA DIAGNOSTICS: MOUSE TESTER & TYPING BENCH ==================== -->
+      <section class="tester-extra-grid">
+        <!-- Gaming Mouse Diagnostic Pad -->
+        <div class="mouse-tester-card" id="mouseTesterPad">
+          <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <h3 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+              🖱️ GAMING MOUSE TESTER
+            </h3>
+            <span style="font-size: 0.72rem; color: var(--neon-cyan); font-weight: 600;">Click vào vùng này</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.78rem; text-align: center; margin: 0 0 10px;">
+            Test chuột trái, chuột phải, con lăn chuột giữa và nút phụ cạnh hông.
+          </p>
+
+          <div class="mouse-tester-visual">
+            <!-- Left & Right Buttons -->
+            <div class="mouse-btn-lmb" id="mouseLmb">LMB</div>
+            <div class="mouse-btn-rmb" id="mouseRmb">RMB</div>
+
+            <!-- Scroll Wheel with Arrows -->
+            <div class="mouse-wheel-btn" id="mouseMmb">
+              <span class="wheel-arrow" id="wheelUpArrow">▲</span>
+              <span style="font-size: 0.65rem; font-weight: 700;">MMB</span>
+              <span class="wheel-arrow" id="wheelDownArrow">▼</span>
+            </div>
+
+            <!-- Side Buttons -->
+            <div class="mouse-btn-side side-back" id="mouseSideBack" title="Nút phụ hông Back (Mouse 4)"></div>
+            <div class="mouse-btn-side side-forward" id="mouseSideFwd" title="Nút phụ hông Forward (Mouse 5)"></div>
+          </div>
+
+          <div id="mouseStatsText" style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; min-height: 24px;">
+            Sẵn sàng nhận tín hiệu click chuột...
+          </div>
+        </div>
+
+        <!-- Typing Practice Bench -->
+        <div class="typing-practice-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+              ✍️ KHU VỰC THỬ NGHIỆM GÕ VĂN BẢN (TYPING BENCH)
+            </h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">
+              Kiểm tra gõ thực tế, hành trình switch và độ mượt
+            </span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0 0 12px;">
+            Nhấp chuột vào ô dưới đây để gõ thử một đoạn văn bản tự do, cảm nhận độ nảy của switch và kiểm tra bộ gõ tiếng Việt (Unikey/EVKey):
+          </p>
+          <textarea 
+            class="practice-input-area" 
+            id="typingPracticeInput" 
+            placeholder="Gõ thử bàn phím tại đây... (Ví dụ: The quick brown fox jumps over the lazy dog - GMAK Gaming Gear bàn phím cơ đỉnh cao)"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ==================== PRO TEST TIPS & GUIDANCE ==================== -->
+      <section class="tester-tips-grid">
+        <div class="tester-tip-card">
+          <div class="tester-tip-icon">⚡</div>
+          <div class="tester-tip-content">
+            <h4>Phản hồi 0ms Hardware Accelerated</h4>
+            <p>Sử dụng cơ chế O(1) DOM Direct Mapping và Web Audio API xử lý tức thì, phản hồi chính xác đến từng mili-giây mà không gây giật lag.</p>
+          </div>
+        </div>
+
+        <div class="tester-tip-card">
+          <div class="tester-tip-icon">🛡️</div>
+          <div class="tester-tip-content">
+            <h4>Phát hiện kẹt switch (Switch Chatter)</h4>
+            <p>Hệ thống tự động phân tích tần số dao động tiếp điểm lá đồng; nếu một phím nhả và nảy lại dưới 30ms, phím sẽ nháy cảnh báo đỏ.</p>
+          </div>
+        </div>
+
+        <div class="tester-tip-card">
+          <div class="tester-tip-icon">🎮</div>
+          <div class="tester-tip-content">
+            <h4>Đo N-Key Rollover (NKRO) Esport</h4>
+            <p>Dùng cả hai bàn tay đè cùng lúc nhiều phím để kiểm tra tính năng Anti-Ghosting của mạch bàn phím cơ.</p>
+          </div>
+        </div>
+
+        <div class="tester-tip-card">
+          <div class="tester-tip-icon">💡</div>
+          <div class="tester-tip-content">
+            <h4>Lưu ý khi bật Unikey / EVKey</h4>
+            <p>Khi bật chế độ gõ tiếng Việt Telex/VNI, bộ gõ có thể tự động nuốt phím để biến âm (như aa thành â). Để test chuẩn nhất từng switch vật lý, bạn nên tạm chuyển sang chế độ gõ tiếng Anh (Ctrl + Shift).</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== SHOPPING CART DRAWER ==================== -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>GIỎ HÀNG</h3>
+      <button class="btn-close-drawer" id="closeCartDrawer">✕</button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row total">
+        <span>Tổng thanh toán:</span>
+        <span class="total-amount" id="cartDrawerTotal">0 đ</span>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="handleCheckout()">
+        TIẾN HÀNH ĐẶT HÀNG →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== COMPARE FLOATING BAR ==================== -->
+  <div class="compare-bar" id="compareBar">
+    <div style="font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; color: #fff;">
+      SO SÁNH GEAR:
+    </div>
+    <div class="compare-slots" id="compareSlots"></div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn btn-primary btn-sm" onclick="openCompareModal()">
+        SO SÁNH NGAY
+      </button>
+      <button class="btn btn-outline btn-sm" onclick="clearCompareList()">
+        XÓA HẾT
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== COMPARE MODAL ==================== -->
+  <div class="modal-overlay" id="compareModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" onclick="closeCompareModal()">✕</button>
+      <div id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SITE FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="index.html" style="display: inline-block; margin-bottom: 16px;">
+            <img src="assets/images/logo.svg?v=2" alt="GMAK Gaming Gear" style="height: 40px; width: auto; display: block;">
+          </a>
+          <p class="brand-desc">
+            Thương hiệu Gaming Gear Esport hàng đầu Việt Nam. Cung cấp bàn phím cơ custom Rainy 75, chuột PAW3395 siêu nhẹ và phụ kiện mod phím chuyên nghiệp.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>VỀ GMAK</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Giới thiệu GMAK</a></li>
+            <li><a href="products.html">Hệ sinh thái sản phẩm</a></li>
+            <li><a href="contact.html">Hệ thống showroom</a></li>
+            <li><a href="keyboard-tester.html">Công cụ Keyboard Tester</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>CHÍNH SÁCH</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Chính sách bảo hành 24T</a></li>
+            <li><a href="contact.html">Chính sách đổi trả 30 ngày</a></li>
+            <li><a href="contact.html">Vận chuyển &amp; Giao nhận</a></li>
+            <li><a href="contact.html">Hướng dẫn mod phím</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ĐĂNG KÝ NHẬN DEAL</h4>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
+            Nhận ngay voucher 100k cho đơn hàng đầu tiên và thông báo mở bán các mẫu switch giới hạn.
+          </p>
+          <form class="validate-form" style="display: flex; gap: 8px;">
+            <input type="email" placeholder="Nhập email của bạn..." required class="form-control" style="font-size: 0.85rem; padding: 8px 12px;">
+            <button type="submit" class="btn btn-primary btn-sm">GỬI</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 GMAK Gaming Gear. Bài tập Assignment - Lập trình cơ sở với JavaScript (FPT Polytechnic).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/form-validate.js"></script>
+  <script src="js/advanced.js"></script>
+  <script src="js/keyboard-tester.js"></script>
+  <script src="js/auth-gateway.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

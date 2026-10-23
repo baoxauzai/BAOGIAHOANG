@@ -217,7 +217,7 @@ function openCompareModal() {
 
   content.innerHTML = `
     <div style="margin-bottom: 20px;">
-      <h3 style="font-family: var(--font-heading); color: var(--neon-cyan); font-size: 1.4rem;">
+      <h3 style="font-family: var(--font-heading); color: var(--primary); font-size: 1.4rem;">
         BẢNG ĐỐI CHIẾU THÔNG SỐ GAMING GEAR
       </h3>
       <p style="color: var(--text-muted); font-size: 0.9rem;">So sánh trực quan chi tiết ${products.length} sản phẩm đang chọn.</p>
@@ -229,9 +229,9 @@ function openCompareModal() {
             <th>Tiêu chí so sánh</th>
             ${products.map(p => `
               <td style="text-align: center;">
-                <img src="${p.image}" style="width: 100px; height: 75px; object-fit: cover; margin: 0 auto 10px; border-radius: 6px;">
-                <h4 style="font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 6px;">${p.name}</h4>
-                <div style="color: var(--neon-cyan); font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; margin-bottom: 8px;">
+                <img src="${p.image}" alt="${p.name}" style="width: 110px; height: 80px; object-fit: contain; margin: 0 auto 10px; border-radius: 8px; background: #ffffff; padding: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <h4 style="font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">${p.name}</h4>
+                <div style="color: var(--price-color, #f43f5e); font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; margin-bottom: 8px;">
                   ${formatPrice(p.price)}
                 </div>
                 <button class="btn btn-primary btn-sm" onclick="handleAddToCart('${p.id}', 1); closeCompareModal();">
@@ -390,10 +390,10 @@ function renderReviewsList(productId) {
   listEl.innerHTML = reviews.map(r => `
     <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 16px; margin-bottom: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-        <strong style="color: var(--neon-cyan);">${r.name}</strong>
+        <strong style="color: var(--primary);">${r.name}</strong>
         <span style="color: var(--text-muted); font-size: 0.8rem;">${r.date}</span>
       </div>
-      <div style="color: var(--neon-yellow); margin-bottom: 8px; font-size: 0.9rem;">
+      <div style="color: #f59e0b; margin-bottom: 8px; font-size: 0.9rem;">
         ${renderStarsHtml(r.rating)}
       </div>
       <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">${r.comment}</p>
@@ -426,11 +426,11 @@ function findNearestShowroom() {
   if (!resultBox) return;
 
   if (!navigator.geolocation) {
-    resultBox.innerHTML = '<span style="color: var(--neon-pink);">Trình duyệt của bạn không hỗ trợ Geolocation.</span>';
+    resultBox.innerHTML = '<span style="color: #f43f5e;">Trình duyệt của bạn không hỗ trợ Geolocation.</span>';
     return;
   }
 
-  resultBox.innerHTML = '<span style="color: var(--neon-cyan);">Đang quét định vị GPS của bạn...</span>';
+  resultBox.innerHTML = '<span style="color: var(--primary);">Đang quét định vị GPS của bạn...</span>';
 
   navigator.geolocation.getCurrentPosition(
     (position) => {
@@ -449,11 +449,11 @@ function findNearestShowroom() {
       });
 
       resultBox.innerHTML = `
-        <div style="background: rgba(0, 240, 255, 0.1); border: 1px solid var(--neon-cyan); border-radius: 8px; padding: 16px; margin-top: 12px;">
-          <h4 style="color: var(--neon-cyan); font-family: var(--font-heading); margin-bottom: 6px;">
+        <div style="background: rgba(14, 165, 233, 0.08); border: 1px solid var(--primary); border-radius: 8px; padding: 16px; margin-top: 12px;">
+          <h4 style="color: var(--primary); font-family: var(--font-heading); margin-bottom: 6px;">
             📍 SHOWROOM GẦN BẠN NHẤT (${nearest.distance} KM)
           </h4>
-          <p style="font-weight: 700; color: #fff;">${nearest.name}</p>
+          <p style="font-weight: 700; color: var(--text-primary);">${nearest.name}</p>
           <p style="color: var(--text-secondary); font-size: 0.9rem;">${nearest.address}</p>
           <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Hotline trải nghiệm: <strong>${nearest.phone}</strong></p>
         </div>
@@ -477,29 +477,34 @@ function openQuickView(productId) {
   if (!modal || !body) return;
 
   body.innerHTML = `
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-      <div style="background: #090d14; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-        <img src="${product.image}" alt="${product.name}" style="width: 100%; height: auto;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;">
+      <div style="background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.06);">
+        <img src="${product.image}" alt="${product.name}" style="max-width: 100%; max-height: 260px; object-fit: contain;">
       </div>
       <div>
-        <span style="font-family: var(--font-tech); color: var(--neon-cyan); font-weight: 700; letter-spacing: 2px;">
+        <div style="font-size: 0.72rem; font-weight: 700; color: var(--primary); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px;">
           ${product.category === 'keyboard' ? 'BÀN PHÍM CƠ' : 'CHUỘT GAMING'}
-        </span>
-        <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin: 8px 0 12px; color: #fff;">
+        </div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; line-height: 1.4; margin-bottom: 10px; color: var(--text-primary);">
           ${product.name}
         </h3>
-        <div style="color: var(--neon-cyan); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 12px;">
-          ${formatPrice(product.price)}
-          ${product.originalPrice ? `<span style="font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; margin-left: 10px;">${formatPrice(product.originalPrice)}</span>` : ''}
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px;">
+          <span style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: #f43f5e;">
+            ${formatPrice(product.price)}
+          </span>
+          ${product.originalPrice ? `<span style="font-size: 0.88rem; color: var(--text-muted); text-decoration: line-through;">${formatPrice(product.originalPrice)}</span>` : ''}
         </div>
-        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px;">
+        <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5; margin-bottom: 14px;">
           ${product.description}
         </p>
-        <div style="background: var(--bg-card); padding: 12px; border-radius: 6px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
-          <strong>Thông số chính:</strong> ${product.shortSpec || 'Đạt chuẩn thi đấu Esport'}
+        <div style="margin-bottom: 18px;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">Đặc điểm nổi bật:</div>
+          <div class="card-specs" style="margin: 0; min-height: auto;">
+            ${typeof renderProductSpecsChips === 'function' ? renderProductSpecsChips(product.shortSpec) : product.shortSpec}
+          </div>
         </div>
-        <div style="display: flex; gap: 12px;">
-          <button class="btn btn-primary" onclick="handleAddToCart('${product.id}', 1); closeQuickView();">
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary" onclick="handleAddToCart('${product.id}', 1); closeQuickView();" style="flex: 1;">
             + THÊM VÀO GIỎ
           </button>
           <a href="product-detail.html?id=${product.id}" class="btn btn-outline">
