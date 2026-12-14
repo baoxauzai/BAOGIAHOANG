@@ -163,61 +163,35 @@
     return `
       <div class="welcome-gateway-overlay" id="welcomeGatewayOverlay">
         <div class="welcome-gateway-card">
-          <!-- Logo & Badges -->
-          <div class="gateway-logo-wrap">
-            <img src="assets/images/logo.svg?v=2" alt="GMAK Gaming Gear" class="gateway-logo-img">
-          </div>
-          <div class="gateway-badge">
-            <span>🔥 THẾ GIỚI GAMING GEAR ĐỈNH CAO • VIỆT NAM</span>
-          </div>
 
-          <!-- Tiêu đề & Lời giới thiệu -->
-          <h2 class="gateway-title">
-            Chào mừng đến với <span class="gateway-title-accent">GMAK Store</span>
-          </h2>
-          <p class="gateway-intro-text">
-            GMAK Store là điểm đến hàng đầu dành cho game thủ Esport và tín đồ bàn phím cơ custom. Khám phá các mẫu phím cơ Rainy 75, chuột PAW3395 4K siêu nhẹ, switch cơ học độc quyền và trải nghiệm công cụ Keyboard Tester Realtime phản hồi 0ms.
-          </p>
-
-          <!-- 3 Điểm nổi bật (Highlights) -->
-          <div class="gateway-highlights">
-            <div class="gateway-highlight-item">
-              <div class="gateway-highlight-icon">🛡️</div>
-              <div class="gateway-highlight-title">100% Chính Hãng</div>
-              <p class="gateway-highlight-desc">Bảo hành 24 tháng chính hãng, 1 đổi 1 trong 30 ngày cho mọi lỗi kỹ thuật.</p>
-            </div>
-
-            <div class="gateway-highlight-item">
-              <div class="gateway-highlight-icon">⌨️</div>
-              <div class="gateway-highlight-title">Keyboard Tester 0ms</div>
-              <p class="gateway-highlight-desc">Công cụ độc quyền test phím cơ realtime, mô phỏng âm thanh Thock/Clicky và đo NKRO.</p>
-            </div>
-
-            <div class="gateway-highlight-item">
-              <div class="gateway-highlight-icon">🎁</div>
-              <div class="gateway-highlight-title">Đãi Ngộ Thành Viên</div>
-              <p class="gateway-highlight-desc">Tặng voucher 100k cho thành viên mới, tích điểm đổi switch giới hạn khi đăng nhập.</p>
-            </div>
+          <!-- Logo thương hiệu duy nhất ở giữa (Tự động đổi chữ đen khi chế độ sáng) -->
+          <div class="gateway-brand-wrap">
+            <img src="assets/images/logo.svg?v=2" alt="GMAK Gaming Gear" class="gateway-logo-img logo-dark">
+            <img src="assets/images/logo-light.svg?v=2" alt="GMAK Gaming Gear" class="gateway-logo-img logo-light">
           </div>
 
-          <!-- Nút hành động chính: Đăng nhập vs Xem trang chủ không cần đăng nhập -->
+          <!-- Tagline -->
+          <p class="gateway-tagline">GAMING GEAR ĐỈNH CAO</p>
+
+          <!-- Nút hành động chính -->
           <div class="gateway-actions-row">
             <div class="gateway-buttons-group">
               <button type="button" class="btn-gateway-login" id="btnGatewayLogin">
-                <span>🔑</span> ĐĂNG NHẬP / ĐĂNG KÝ
+                <span>→</span> Đăng Nhập / Đăng Ký
               </button>
               <button type="button" class="btn-gateway-guest" id="btnGatewayGuest">
-                <span>🌐</span> VÀO TRANG CHỦ (KHÔNG CẦN ĐĂNG NHẬP) →
+                Xem Trang Chủ (Không Cần Đăng Nhập) →
               </button>
             </div>
 
             <div class="gateway-options-subtext">
               <label class="gateway-checkbox-label">
                 <input type="checkbox" id="chkDontShowGatewayAgain">
-                <span>Không hiển thị lại màn hình này trong các lần truy cập sau</span>
+                <span>Không hiển thị lại màn hình này (vào thẳng trang chủ)</span>
               </label>
             </div>
           </div>
+
         </div>
       </div>
     `;

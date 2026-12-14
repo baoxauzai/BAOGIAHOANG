@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07121e"/>
+      <stop offset="60%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#1b263b"/>
+    </linearGradient>
+    <linearGradient id="cyanBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#0080ff"/>
+    </linearGradient>
+    <filter id="glow2">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="bannerImgClip2">
+      <rect x="650" y="45" width="500" height="360" rx="20"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="450" fill="url(#bgGrad2)"/>
+  <circle cx="900" cy="225" r="220" fill="#00f0ff" opacity="0.15" filter="url(#glow2)"/>
+  
+  <!-- Cyber Hexagons -->
+  <g stroke="#00f0ff" stroke-opacity="0.1" fill="none" stroke-width="2">
+    <polygon points="900,100 950,130 950,190 900,220 850,190 850,130"/>
+    <polygon points="1020,170 1070,200 1070,260 1020,290 970,260 970,200"/>
+    <polygon points="800,240 850,270 850,330 800,360 750,330 750,270"/>
+  </g>
+  
+  <!-- Real Product Photo Card -->
+  <rect x="646" y="41" width="508" height="368" rx="24" fill="none" stroke="#00f0ff" stroke-width="2" filter="url(#glow2)"/>
+  <image href="p1-rainy75.jpg" x="650" y="45" width="500" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#bannerImgClip2)"/>
+  
+  <g transform="translate(70, 95)">
+    <rect x="0" y="0" width="175" height="34" rx="17" fill="#00f0ff" opacity="0.2"/>
+    <text x="15" y="23" font-family="'Orbitron', sans-serif" font-weight="700" font-size="14" fill="#00f0ff" letter-spacing="2">
+      ⭐ SIÊU PHẨM MỚI
+    </text>
+    <text x="0" y="85" font-family="'Orbitron', sans-serif" font-weight="900" font-size="46" fill="#ffffff">
+      WOBKEY RAINY 75 PRO
+    </text>
+    <text x="0" y="135" font-family="'Orbitron', sans-serif" font-weight="800" font-size="30" fill="url(#cyanBlue)">
+      NHÔM NGUYÊN KHỐI CNC 6063
+    </text>
+    <text x="0" y="178" font-family="'Inter', sans-serif" font-weight="400" font-size="16" fill="#94a3b8">
+      Gasket Mount 5 lớp tiêu âm Poron/IXPE • HMX Violet Linear • Pin 7000mAh
+    </text>
+    <text x="0" y="208" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="20" fill="#00f0ff">
+      GIÁ CHÍNH HÃNG: 2.450.000₫ (Tiết kiệm 400.000₫)
+    </text>
+    
+    <g transform="translate(0, 240)">
+      <rect x="0" y="0" width="230" height="52" rx="8" fill="url(#cyanBlue)" filter="url(#glow2)"/>
+      <text x="35" y="33" font-family="'Orbitron', sans-serif" font-weight="800" font-size="16" fill="#07121e" letter-spacing="1">
+        XEM CHI TIẾT →
+      </text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="50%" stop-color="#190d2e"/>
+      <stop offset="100%" stop-color="#0e1326"/>
+    </linearGradient>
+    <linearGradient id="purplePink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bf00ff"/>
+      <stop offset="100%" stop-color="#ff007f"/>
+    </linearGradient>
+    <filter id="glow3">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="bannerImgClip3">
+      <rect x="680" y="45" width="460" height="360" rx="20"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="450" fill="url(#bgGrad3)"/>
+  <circle cx="910" cy="225" r="220" fill="#bf00ff" opacity="0.25" filter="url(#glow3)"/>
+  <circle cx="910" cy="225" r="160" fill="#00f0ff" opacity="0.1" filter="url(#glow3)"/>
+  
+  <!-- Real Product Photo Card -->
+  <rect x="676" y="41" width="468" height="368" rx="24" fill="#131024" stroke="#ff007f" stroke-width="2" filter="url(#glow3)"/>
+  <image href="p3-superlight2.png" x="710" y="55" width="400" height="340" preserveAspectRatio="xMidYMid meet"/>
+  
+  <!-- Floating Badges -->
+  <g transform="translate(640, 70)">
+    <rect x="0" y="0" width="115" height="40" rx="20" fill="#1c1633" stroke="#00f0ff" stroke-width="1.5" filter="url(#glow3)"/>
+    <text x="16" y="25" font-family="'Orbitron', sans-serif" font-weight="900" font-size="14" fill="#00f0ff">
+      CHỈ 60G
+    </text>
+  </g>
+  <g transform="translate(1040, 330)">
+    <rect x="0" y="0" width="130" height="40" rx="20" fill="#1c1633" stroke="#ff007f" stroke-width="1.5" filter="url(#glow3)"/>
+    <text x="14" y="25" font-family="'Orbitron', sans-serif" font-weight="900" font-size="13" fill="#ff007f">
+      HERO 2 • 32K
+    </text>
+  </g>
+  
+  <g transform="translate(70, 95)">
+    <rect x="0" y="0" width="185" height="34" rx="17" fill="#bf00ff" opacity="0.2"/>
+    <text x="15" y="23" font-family="'Orbitron', sans-serif" font-weight="700" font-size="14" fill="#bf00ff" letter-spacing="2">
+      🔥 HUYỀN THOẠI ESPORT
+    </text>
+    <text x="0" y="85" font-family="'Orbitron', sans-serif" font-weight="900" font-size="44" fill="#ffffff">
+      LOGITECH G PRO X
+    </text>
+    <text x="0" y="135" font-family="'Orbitron', sans-serif" font-weight="800" font-size="32" fill="url(#purplePink)">
+      SUPERLIGHT 2 LIGHTSPEED
+    </text>
+    <text x="0" y="178" font-family="'Inter', sans-serif" font-weight="400" font-size="16" fill="#94a3b8">
+      Cảm biến HERO 2 32.000 DPI • Switch lai Lightforce • Tần số 4000Hz - 8000Hz
+    </text>
+    <text x="0" y="208" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="20" fill="#ff007f">
+      CHÍNH HÃNG: 3.490.000₫ (Bảo hành 24T 1 đổi 1)
+    </text>
+    
+    <g transform="translate(0, 240)">
+      <rect x="0" y="0" width="220" height="52" rx="8" fill="url(#purplePink)" filter="url(#glow3)"/>
+      <text x="35" y="33" font-family="'Orbitron', sans-serif" font-weight="800" font-size="16" fill="#ffffff" letter-spacing="1">
+        MUA NGAY →
+      </text>
+    </g>
+  </g>
+</svg>

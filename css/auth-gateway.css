@@ -35,12 +35,12 @@
 }
 
 .welcome-gateway-card {
-  max-width: 820px;
+  max-width: 520px;
   width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 42px 48px;
+  padding: 36px 40px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   position: relative;
   text-align: center;
@@ -65,32 +65,56 @@
 }
 
 /* Logo & Branding in Gateway */
-.gateway-logo-wrap {
-  margin-bottom: 20px;
+.gateway-brand-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
 }
 
 .gateway-logo-img {
-  height: 54px;
+  height: 80px;
   width: auto;
-  filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.3));
+  max-width: 90%;
+  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.4));
+  transition: transform 0.3s ease;
 }
 
-.gateway-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.gateway-logo-img.logo-dark {
+  display: block;
+}
+
+.gateway-logo-img.logo-light {
+  display: none;
+}
+
+[data-theme="light"] .gateway-logo-img.logo-dark {
+  display: none;
+}
+
+[data-theme="light"] .gateway-logo-img.logo-light {
+  display: block;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.1));
+}
+
+.gateway-logo-img:hover {
+  transform: scale(1.03);
+}
+
+.gateway-tagline {
   font-family: var(--font-tech);
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 700;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 5px 16px;
-  border-radius: var(--radius-full);
-  background: rgba(0, 240, 255, 0.12);
-  border: 1px solid var(--neon-cyan);
   color: var(--neon-cyan);
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
-  margin-bottom: 16px;
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+  margin: 0 0 28px;
+}
+
+[data-theme="light"] .gateway-tagline {
+  color: #0284c7;
+  text-shadow: none;
 }
 
 .gateway-title {

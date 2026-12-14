@@ -40,18 +40,24 @@ function addToCart(productId, quantity = 1) {
     return;
   }
 
+  const qty = parseInt(quantity, 10);
+  if (isNaN(qty) || qty <= 0) {
+    showToast('Số lượng sản phẩm phải lớn hơn 0!', 'error');
+    return;
+  }
+
   let cart = getCartItems();
   const existingItemIndex = cart.findIndex(item => item.id === productId);
 
   if (existingItemIndex > -1) {
-    cart[existingItemIndex].quantity += Number(quantity);
+    cart[existingItemIndex].quantity += qty;
   } else {
     cart.push({
       id: product.id,
       name: product.name,
       price: product.price,
       image: product.image,
-      quantity: Number(quantity)
+      quantity: qty
     });
   }
 

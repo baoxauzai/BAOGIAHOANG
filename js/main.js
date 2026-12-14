@@ -159,7 +159,7 @@ function initHeaderSearch() {
 
     if (!trimmed) {
       // Khi ô tìm kiếm rỗng: hiển thị các từ khóa hot
-      const hotKeywords = ['Rainy 75', 'Aula F75', 'Logitech', 'Keychron', 'Chuột 4K', 'MonsGeek'];
+      const hotKeywords = ['Rainy 75', 'PAW3395', 'Logitech', 'Keychron', 'Razer', 'MonsGeek'];
       suggestionsBox.innerHTML = `
         <div class="suggestion-header">
           <span>🔥 TỪ KHÓA TÌM KIẾM PHỔ BIẾN</span>
@@ -233,7 +233,7 @@ function initHeaderSearch() {
       suggestionsBox.style.display = 'block';
     } else {
       // Không có kết quả
-      const hotKeywords = ['Rainy 75', 'Aula F75', 'Logitech', 'Chuột Gaming', 'Bàn phím cơ'];
+      const hotKeywords = ['Rainy 75', 'PAW3395', 'Logitech', 'Chuột Gaming', 'Bàn phím cơ'];
       suggestionsBox.innerHTML = `
         <div class="suggestion-empty">
           <div style="font-size: 1.5rem; margin-bottom: 6px;">🔍</div>
